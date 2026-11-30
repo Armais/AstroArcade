@@ -1,0 +1,28 @@
+{
+  "juego": "cotton-vs-ants",
+  "version": "4.0.5",
+  "fecha": "2026-11-30",
+  "prueba_cerrada": true,
+  "es": {
+    "titulo": "Los niveles 4 a 7, más altos y más difíciles",
+    "cambios": [
+      "**Niveles 4 a 7:** rehechos más largos y más altos, con varias alturas, más de un camino y 3 puntos de control. Cada uno es más difícil que el anterior.",
+      "**Botón de correr** en pantallas táctiles: un toque y Polusan corre 3 segundos.",
+      "**Reiniciar nivel** en la pausa, y **Continuar** en el menú principal para volver al último nivel abierto.",
+      "**Vibración** en el móvil y en el mando. En Ajustes se pueden quitar la **Vibración** y los **Destellos y sacudidas**.",
+      "**En Android**, el botón Atrás pausa el juego, y los botones y el marcador ya no quedan bajo la cámara o la muesca de la pantalla.",
+      "**Un salto** pulsado justo al llegar al suelo ya no se pierde."
+    ]
+  },
+  "en": {
+    "titulo": "Levels 4 to 7, taller and tougher",
+    "cambios": [
+      "**Levels 4 to 7:** rebuilt longer and taller, with several heights, more than one path and 3 checkpoints. Each one is harder than the last.",
+      "**Run button** on touch screens: one tap and Polusan runs for 3 seconds.",
+      "**Restart level** in the pause menu, and **Continue** in the main menu to go back to the last level you unlocked.",
+      "**Vibration** on phones and gamepads. In Settings you can turn off **Vibration** and **Flashes and shakes**.",
+      "**On Android**, the Back button pauses the game, and the buttons and the score no longer sit under the camera or the screen notch.",
+      "**A jump** pressed right as you land is no longer lost."
+    ]
+  }
+}
