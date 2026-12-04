@@ -1,0 +1,43 @@
+{
+  "juego": "orbit-rivals",
+  "version": "1.4.0",
+  "fecha": "2026-12-04",
+  "es": {
+    "titulo": "Partidas cortas, el minijuego del día y tu sala reservada",
+    "cambios": [
+      "**«Jugar ya»**, lo primero del menú: vuelve a la última partida rápida que elegiste. De serie, el **Torneo relámpago**: tres minijuegos y listo. Sin conexión, **«Contra bots»**.",
+      "**Minijuego de hoy:** el mismo para todos, contra tres bots Implacable. Tienes tres intentos al día y cuenta el mejor. El primero que acabas da 10 quásares y suma a la racha.",
+      "**Medallas en Entrenar:** bronce, plata, oro y platino en cada minijuego, por ganar a los bots Rival, Implacable, Tryhard y Dios. Con un metal en todos, te llevas su título.",
+      "**Tu sala queda reservada 2 horas:** el enlace que mandas sigue valiendo aunque tus amigos tarden en entrar, y te avisamos cuando alguien está en tu sala. Desde el podio, **«¿Juegas con tus amigos?»** para invitarles.",
+      "**Con amigos: quásares ×2** en la primera partida en línea del día que acabas con un amigo. En el podio, un **«+»** para mandar la solicitud de amistad de un toque.",
+      "**El cara a cara con cada amigo:** el podio te dice cómo vais («Vas 8 – 5 contra Alfonso») y el menú te avisa si alguien te supera en trofeos o en medallas.",
+      "**Premios de la Red:** hasta tres menciones en el podio, de 5 quásares cada una: la mayor remontada, la victoria más ajustada, más veces robado por el OVNI…",
+      "**Más celebración:** el momento decisivo a cámara lenta al acabar un minijuego, **«¡En racha!»** con dos victorias seguidas e **«¡Imparable!»** con tres.",
+      "**Eventos:** el primero es **Navidad**, del 20 de diciembre al 6 de enero, con 12 minijuegos de hielo, nieve y banquete, tres misiones y el marco **Copos de nieve**. Y fines de semana con quásares ×2.",
+      "**Recordatorios en Android:** como mucho uno al día y nunca de noche. Se apagan en Opciones.",
+      "**Si se corta la conexión, vuelves a tu partida** en cualquier momento de ella.",
+      "Las partidas en línea son de **4 rondas** por defecto y la primera partida guiada, de 2.",
+      "**CAÍDA LIBRE** con un aro por jugador, **LONGITUD** con más margen antes del nulo y **GOLF DE GRAVEDAD** con ayuda para apuntar y un hoyo más ancho. Robar un Núcleo con el OVNI cuesta ahora 40 chispas.",
+      "**Arreglado:** tocar la pantalla de inicio ya no te mete en la historia, un doble toque ya no pulsa dos botones seguidos y el botón de emotes ya no enseña una tecla en el móvil. Y en la mina Ceres ya no parpadea la sombra."
+    ]
+  },
+  "en": {
+    "titulo": "Short matches, today's minigame and your reserved room",
+    "cambios": [
+      "**Play now**, first in the menu: it takes you back to the last quick match you picked. By default, the **Lightning tournament**: three minigames and done. Offline, **Versus bots**.",
+      "**Today's minigame:** the same one for everyone, against three Relentless bots. You get three tries a day and your best one counts. The first one you finish gives 10 quasars and keeps your streak going.",
+      "**Medals in Training:** bronze, silver, gold and platinum in every minigame, for beating the Rival, Relentless, Tryhard and Godlike bots. Get one metal in all of them and you earn its title.",
+      "**Your room stays reserved for 2 hours:** the link you send keeps working even if your friends take a while, and we let you know when someone is in your room. From the podium, **Play with your friends?** to invite them.",
+      "**With friends: quasars ×2** on the first online match of the day you finish with a friend. On the podium, a **+** sends a friend request in one tap.",
+      "**Head-to-head with every friend:** the podium tells you the score (“You’re 8 – 5 against Alfonso”) and the menu lets you know when someone passes you in trophies or medals.",
+      "**Network Awards:** up to three mentions on the podium, 5 quasars each: the biggest comeback, the closest win, the most times robbed by the UFO…",
+      "**More celebration:** the deciding moment in slow motion when a minigame ends, **On a streak!** after two wins in a row and **Unstoppable!** after three.",
+      "**Events:** the first one is **Winter Holidays**, from December 20 to January 6, with 12 ice, snow and feast minigames, three missions and the **Snowflakes** frame. Plus weekends with quasars ×2.",
+      "**Reminders on Android:** one a day at most, never at night. You can turn them off in Options.",
+      "**If your connection drops, you can rejoin your match** at any point.",
+      "Online matches are **4 rounds** by default, and the first guided game is 2.",
+      "**FREE FALL** with a ring for each player, **LONG JUMP** with more margin before a foul and **GRAVITY GOLF** with aiming help and a wider hole. Stealing a Core with the UFO now costs 40 sparks.",
+      "**Fixed:** tapping the title screen no longer drops you into Story, a double tap no longer presses two buttons in a row and the emote button no longer shows a key on mobile. And the shadow no longer flickers in the Ceres mine."
+    ]
+  }
+}
