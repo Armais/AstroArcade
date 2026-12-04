@@ -1,0 +1,28 @@
+{
+  "juego": "pinball-master",
+  "version": "0.48",
+  "fecha": "2026-12-04",
+  "prueba_cerrada": true,
+  "es": {
+    "titulo": "Modo sin fin y una interfaz para el móvil",
+    "cambios": [
+      "**Modo sin fin** en cada mesa superada (botón «Sin fin» en «Mesas»): la mesa sigue por rondas, cada una vale más, hasta que pierdes las bolas, con su propio récord y su lista en línea.",
+      "**Estrellas en una sola partida:** una por superar la mesa, dos si pierdes una bola como mucho y tres si no pierdes ninguna y llegas en su tiempo. Al superarla ves las estrellas, los puntos y lo que te faltó para las tres.",
+      "**Interfaz hecha para el móvil:** el menú abajo, al alcance del pulgar, botones más grandes que se hunden, hacen clic y vibran, listas que se deslizan con inercia y Opciones por grupos.",
+      "**El marcador** enseña las bolas como iconos y el objetivo se va llenando mientras juegas, y «Cómo se juega» explica los controles con un dibujo.",
+      "**Más espectáculo en la mesa:** bola de cromo, más brillo, luz en cada impacto, onda de choque y chispas.",
+      "**Icono nuevo**, y la ayuda de los controles sale solo la primera vez."
+    ]
+  },
+  "en": {
+    "titulo": "Endless mode and a phone-first interface",
+    "cambios": [
+      "**Endless mode** on every table you clear (the “Endless” button in “Tables”): the table keeps going in rounds, each one worth more, until you lose your balls, with its own record and online leaderboard.",
+      "**Stars in a single run:** one for clearing the table, two for losing one ball at most and three for losing none within its time. When you clear it you see your stars, your points and what you were missing for three.",
+      "**A phone-first interface:** the menu at the bottom, within thumb reach, bigger buttons that press down, click and vibrate, lists that scroll with momentum and Options in groups.",
+      "**The scoreboard** shows your balls as icons and the goal fills up as you play, and “How to play” explains the controls with a drawing.",
+      "**More spectacle on the table:** a chrome ball, more glow, light on every hit, shockwaves and sparks.",
+      "**New icon**, and the controls help only shows up the first time."
+    ]
+  }
+}
