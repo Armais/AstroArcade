@@ -1,0 +1,21 @@
+# Cabeceras de Cloudflare Pages (este fichero no se publica: Pages lo lee y lo aplica).
+#
+# Pages manda por defecto "Cache-Control: public, max-age=0, must-revalidate" con su ETag: el
+# navegador comprueba cada vez si hay version nueva (un 304 si no la hay). Para el HTML es lo que
+# queremos, asi una pagina publicada se ve en cuanto se recarga.
+#
+# Lo que se guarda 7 dias, como hacia el CDN de Hostinger. Por eso, al cambiar site.css, sitio.js o
+# rotulo.js hay que subir su ?v= en todas las paginas: la URL nueva se descarga de nuevo y la vieja
+# se olvida.
+/css/*
+  Cache-Control: public, max-age=604800
+/js/*
+  Cache-Control: public, max-age=604800
+/fonts/*
+  Cache-Control: public, max-age=604800
+/img/*
+  Cache-Control: public, max-age=604800
+/video/*
+  Cache-Control: public, max-age=604800
+/audio/*
+  Cache-Control: public, max-age=604800

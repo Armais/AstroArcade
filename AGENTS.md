@@ -1,7 +1,13 @@
 # Web de Astro Arcade — instrucciones para agentes
 
-La web del estudio (astroarcade.es): HTML y CSS escritos a mano, sin compilar, servida por Hostinger.
+La web del estudio (astroarcade.es): HTML y CSS escritos a mano, sin compilar.
 En español, con su copia en inglés en `en/`: todo cambio de texto va a las dos.
+
+La sirve Cloudflare Pages (proyecto `astroarcade` en la cuenta championastroarcade@gmail.com), que
+publica cada push a `main`. Su comando de build, `rm -rf AGENTS.md CLAUDE.md tools .htaccess`, saca
+del despliegue lo que es del repo y no de la web. El dominio sigue registrado en Hostinger, con los
+DNS en Cloudflare. La redirección de www a astroarcade.es es una regla de la zona en Cloudflare
+(Rules → Redirect Rules), no está en el repo.
 
 ## Novedades: una entrada por cada versión publicada de un juego
 
@@ -32,4 +38,4 @@ notas en Google Play e itch.io. Lo piden también el `AGENTS.md` o `CLAUDE.md` r
 ## Caché
 
 Al cambiar `css/site.css` o un `js/*.js`, se sube su `?v=` en todas las páginas (lo explica
-`.htaccess`). El generador copia esas versiones de `index.html`, así que después se regenera.
+`_headers`). El generador copia esas versiones de `index.html`, así que después se regenera.
