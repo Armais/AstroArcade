@@ -1,0 +1,29 @@
+{
+  "juego": "orbit-rivals",
+  "version": "1.5.0",
+  "fecha": "2026-12-06",
+  "es": {
+    "titulo": "Tres minijuegos de Navidad y el Gorro de Papá Noel",
+    "cambios": [
+      "**Navidad, del 20 de diciembre al 6 de enero:** tres minijuegos nuevos en el torneo del evento. **ESQUÍ**, un eslalon por calles entre abetos y muñecos de nieve; **BOLAS DE NIEVE**, una guerra por parejas en una pista de hielo donde cada bolazo te empuja, y **EL ÁRBOL**, el taller de Navidad, donde montas tu árbol pieza a pieza con la pinza.",
+      "**El Gorro de Papá Noel** para tu personaje: con las tres misiones de Navidad te llevas el gorro y el marco **Copos de nieve**. No se venden en la tienda.",
+      "**«Reintentar» en Entrenar:** al acabar un minijuego, otra vez sin volver a la lista.",
+      "**Las cinco pruebas de Atletismo, rehechas:** **LONGITUD**, **JABALINA**, **VALLAS**, **PÉRTIGA** y **PESO** se entienden a la primera y dan tiempo a acertar.",
+      "**Los bots ya pelean los globos** del orden de tirada.",
+      "**Sin la fecha de nacimiento no se juega en línea:** si le das a «Ahora no», el juego te lo avisa con **«¿Seguir sin ella?»** antes de cerrarla.",
+      "**Arreglado:** al volver a tu sala después de mandar el enlace sigues con tu personaje, y ya no hay parpadeos ni destellos naranjas en la **Espiral del Abismo** ni en el cartel de la casilla de **Avería**."
+    ]
+  },
+  "en": {
+    "titulo": "Three Christmas minigames and the Santa Hat",
+    "cambios": [
+      "**Winter Holidays, from December 20 to January 6:** three new minigames in the event tournament. **SKIING**, a slalom race in lanes between fir trees and snowmen; **SNOWBALL FIGHT**, a pairs battle on an ice rink where every hit shoves you, and **THE TREE**, the Christmas workshop, where you build your tree part by part with the claw.",
+      "**The Santa Hat** for your character: finish the three Winter Holidays missions to win the hat and the **Snowflakes** frame. They're never sold in the shop.",
+      "**Retry in Training:** when a minigame ends, play it again without going back to the list.",
+      "**The five Athletics events, remade:** **LONG JUMP**, **JAVELIN**, **HURDLES**, **POLE VAULT** and **SHOT PUT** are easy to get right away and give you time to nail them.",
+      "**Bots now fight for the balloons** in the turn order.",
+      "**No date of birth, no online play:** if you tap **Not now**, the game asks **Play without it?** before closing it.",
+      "**Fixed:** you keep your character when you come back to your room after sending the link, and no more flickering or orange flashes in the **Abyss Spiral** or on the **Breakdown** tile sign."
+    ]
+  }
+}
