@@ -1,0 +1,30 @@
+{
+  "juego": "cotton-vs-ants",
+  "version": "4.0.6",
+  "fecha": "2026-12-08",
+  "prueba_cerrada": true,
+  "es": {
+    "titulo": "Reto diario, medallas y fantasmas",
+    "cambios": [
+      "**Reto diario:** cada día un nivel con una regla distinta (**Un corazón**, **Sin checkpoints** o **Espejo**), igual para todos y con su propio ranking.",
+      "**Medallas** de bronce, plata y oro por tu tiempo en cada nivel. Cada nivel tiene ahora sus propios tiempos para el bonus.",
+      "**Aspectos:** los cristales que llevas hasta la bandera se guardan y abren aspectos para Polusan (**Algodón de azúcar**, **Cielo**, **Dorado** y **Arcoíris**) y estelas (**Destellos**, **Pelusa** y **Ascuas**).",
+      "**Fantasma:** corre contra tu mejor partida de cada nivel y contra el fantasma dorado del primero del ranking. Se quita en la pausa.",
+      "**Logros:** 12, con aviso al conseguirlos. Y ahora empiezas con 3 vidas.",
+      "**Nivel 7** rehecho en el desierto, con géiseres de arena, arena movediza y hormigas león que cazan bajo la arena. La reina y Mirmeleo son más difíciles.",
+      "**Actualizar:** en Android, un botón del menú avisa cuando sale una versión nueva."
+    ]
+  },
+  "en": {
+    "titulo": "Daily challenge, medals and ghosts",
+    "cambios": [
+      "**Daily challenge:** a level every day with a different rule (**One heart**, **No checkpoints** or **Mirror**), the same for everyone and with its own ranking.",
+      "**Medals** in bronze, silver and gold for your time in every level. Each level now has its own times for the bonus.",
+      "**Looks:** the crystals you carry to the flag are kept and unlock looks for Polusan (**Cotton candy**, **Sky**, **Golden** and **Rainbow**) and trails (**Sparkles**, **Fluff** and **Embers**).",
+      "**Ghost:** race your best run of each level and the golden ghost of the ranking leader. You can turn it off in the pause menu.",
+      "**Achievements:** 12 of them, with a notice when you earn one. And you now start with 3 lives.",
+      "**Level 7** rebuilt in the desert, with sand geysers, quicksand and antlions hunting under the sand. The queen and Mirmeleo are tougher.",
+      "**Update:** on Android, a button in the menu tells you when a new version is out."
+    ]
+  }
+}
