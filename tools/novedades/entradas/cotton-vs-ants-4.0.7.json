@@ -1,0 +1,20 @@
+{
+  "juego": "cotton-vs-ants",
+  "version": "4.0.7",
+  "fecha": "2026-12-08",
+  "prueba_cerrada": true,
+  "es": {
+    "titulo": "Mirmeleo, más justo",
+    "cambios": [
+      "**Mirmeleo:** caerle encima le hace daño también en pleno ataque, salvo cuando brilla en violeta, y sus avisos duran más, así que da tiempo a llegar a una repisa y saltarle encima.",
+      "**Mirmeleo** cae ahora con 5 golpes en vez de 6."
+    ]
+  },
+  "en": {
+    "titulo": "A fairer Mirmeleo",
+    "cambios": [
+      "**Mirmeleo:** landing on him hurts him even in the middle of an attack, except while he glows violet, and his warnings last longer, so there is time to reach a ledge and jump on him.",
+      "**Mirmeleo** now falls after 5 hits instead of 6."
+    ]
+  }
+}

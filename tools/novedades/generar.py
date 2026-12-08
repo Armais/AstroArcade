@@ -227,8 +227,9 @@ def cargar():
         vistos[slug(e)] = e
     if errores:
         sys.exit("Novedades con errores:\n  " + "\n  ".join(errores))
-    # De la mas nueva a la mas vieja; el mismo dia, por juego
-    return sorted(entradas, key=lambda e: (e["fecha"], e["juego"]), reverse=True)
+    # De la mas nueva a la mas vieja; el mismo dia, por juego, y dos versiones de un juego el mismo dia, la mas alta antes
+    return sorted(entradas, key=lambda e: (e["fecha"], e["juego"], [int(n) for n in re.findall(r"\d+", e["version"])]),
+                  reverse=True)
 
 
 # ---- Lo que se copia de la portada
