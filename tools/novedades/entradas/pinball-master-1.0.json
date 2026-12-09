@@ -1,0 +1,30 @@
+{
+  "juego": "pinball-master",
+  "version": "1.0",
+  "fecha": "2026-12-09",
+  "prueba_cerrada": true,
+  "es": {
+    "titulo": "Tiempo para leer los avisos y muchos arreglos",
+    "cambios": [
+      "**Los avisos y la presentación de cada mesa** duran lo que se tarda en leerlos, y la presentación espera a que lances la bola.",
+      "**Los carriles de arriba** cambian hacia el lado correcto: el flipper izquierdo mueve sus luces a la izquierda y el derecho, a la derecha.",
+      "**Arreglos en las reglas:** superar la mesa en la pausa tras perder una bola ya no acaba también la partida, una bola perdida ya no cuenta dos veces y los aros de **El Acuario** y las jaulas de **El Zoo** cuentan en cuanto la bola entra.",
+      "**Arreglos en los menús:** los botones solo responden a toques que empiezan sobre ellos, cerrar un menú ya no dispara el lanzador y superar un mundo abre el siguiente. En Android, Atrás en el título deja el juego en segundo plano.",
+      "**Tu avance, más seguro:** el juego guarda una copia por si el fichero se estropea.",
+      "**Icono nuevo:** el dragón de la última mesa con la bola.",
+      "**Récords en línea:** las partidas de las listas grabadas con versiones anteriores ya no se pueden volver a ver."
+    ]
+  },
+  "en": {
+    "titulo": "Time to read the messages and lots of fixes",
+    "cambios": [
+      "**Messages and table introductions** stay on screen long enough to read them, and the introduction waits until you launch the ball.",
+      "**The top lanes** now shift the right way: the left flipper moves their lights left and the right flipper, right.",
+      "**Rule fixes:** clearing the table in the pause after losing a ball no longer ends the game as well, a lost ball no longer counts twice, and the rings in **The Aquarium** and the cages in **The Zoo** count as soon as the ball goes in.",
+      "**Menu fixes:** buttons only react to touches that start on them, closing a menu no longer fires the launcher and clearing a world unlocks the next one. On Android, Back on the title screen sends the game to the background.",
+      "**Safer progress:** the game keeps a copy in case the file gets damaged.",
+      "**New icon:** the dragon from the last table with the ball.",
+      "**Online leaderboards:** games recorded with earlier versions can no longer be replayed."
+    ]
+  }
+}
