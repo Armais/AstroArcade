@@ -54,8 +54,8 @@ JUEGOS = {
         "nombre": "Cotton vs Ants",
         "es": {"pagina": "cotton-vs-ants/", "jugar": "cotton-vs-ants/jugar/"},
         "en": {"pagina": "en/cotton-vs-ants/", "jugar": "en/cotton-vs-ants/play/"},
-        "google_play": None,
-        "prueba": "https://play.google.com/apps/testing/com.astroarcade.cottonvsants",
+        "google_play": "https://play.google.com/store/apps/details?id=com.astroarcade.cottonvsants",
+        "prueba": None,
     },
     "spin-brawl": {
         "nombre": "Spin Brawl",
