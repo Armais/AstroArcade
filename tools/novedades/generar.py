@@ -143,7 +143,7 @@ TXT = {
 REDES = [
     ("Discord", "https://discord.gg/VyT2ESFKJc"),
     ("TikTok", "https://www.tiktok.com/@astro_arcade_games"),
-    ("Instagram", "https://www.instagram.com/orbit.rivals/"),
+    ("Instagram", "https://www.instagram.com/astro_arcade_games/"),
     ("YouTube", "https://www.youtube.com/@OrbitRivalsGame"),
     ("itch.io", "https://armaisdiaz.itch.io/"),
 ]
