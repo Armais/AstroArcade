@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Orbit Rivals | Astro Arcade</title>
+  <!-- La vista previa del enlace en el chat: la misma para los ocho idiomas del juego -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Orbit Rivals: ¿me ganas? · Can you beat me?">
+  <meta property="og:image" content="https://astroarcade.es/img/juegos/orbit-rivals.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#121626">
+  <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="../../css/site.css?v=20261128c">
+  <!-- El enlace de «Compartir» del minijuego del día (Orbit Rivals, src/ui/diario.cpp y
+       src/platform/invitacion.h): /orbit-rivals/reto/?reto=MINIJUEGO.DIA.PUNTOS. Con el juego
+       instalado en Android, el enlace abre el juego sin pasar por aqui (App Link verificado con
+       /.well-known/assetlinks.json). Si llega aqui, a jugar en el navegador con ?reto=, que se lo
+       pasa al juego: abre ese minijuego con la marca por batir. Sin JavaScript, los dos enlaces. -->
+</head>
+<body>
+  <main style="max-width: 32rem; margin: 18vh auto 0; padding: 0 16px; text-align: center">
+    <h1>Orbit Rivals</h1>
+    <p id="texto">Te han retado.</p>
+    <p id="puntos" style="font-size: 2rem" hidden></p>
+    <p>
+      <a id="web" href="../jugar/">Jugar en el navegador</a> ·
+      <a id="play" href="https://play.google.com/store/apps/details?id=com.astroarcade.orbitrivals&amp;utm_source=juego&amp;utm_medium=compartir&amp;utm_campaign=reto">Google Play</a>
+    </p>
+  </main>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var reto = q.get("reto") || "";
+      if (!/^[a-z0-9]{1,24}\.\d{1,6}\.\d{1,6}$/.test(reto)) reto = "";
+      var utm = "utm_source=juego&utm_medium=compartir&utm_campaign=reto";
+      var en = !/^es/i.test(navigator.language || "");
+      var web = (en ? "../../en/orbit-rivals/play/" : "../jugar/") + (reto ? "?reto=" + reto : "");
+      if (en) {
+        document.documentElement.lang = "en";
+        document.getElementById("texto").textContent = "You've been challenged.";
+        document.getElementById("web").textContent = "Play in your browser";
+      }
+      if (reto) {
+        var p = document.getElementById("puntos");
+        p.textContent = reto.split(".")[2] + (en ? " points to beat" : " puntos por batir");
+        p.hidden = false;
+      }
+      document.getElementById("web").href = web;
+      document.getElementById("play").href = "https://play.google.com/store/apps/details?id=com.astroarcade.orbitrivals&" + utm +
+                                             "&referrer=" + encodeURIComponent(utm + (reto ? "&reto=" + reto : ""));
+      location.replace(web);
+    })();
+  </script>
+</body>
+</html>

@@ -69,6 +69,23 @@
       juego.src += "&sala=" + sala + (q.get("comp") === "1" ? "&comp=1" : "");
       aviso.insertAdjacentText("afterbegin", "Código de la sala: " + sala + ". ");
     }
+
+    // El reto del enlace de «Compartir» del minijuego del día (/orbit-rivals/reto/), igual: el juego abre
+    // ese minijuego con la marca por batir. En Android, también Google Play, con el reto en el referrer
+    var reto = q.get("reto") || "";
+    if (/^[a-z0-9]{1,24}\.\d{1,6}\.\d{1,6}$/.test(reto)) {
+      juego.src += "&reto=" + reto;
+      if (/Android/i.test(navigator.userAgent)) {
+        var utm = "utm_source=juego&utm_medium=compartir&utm_campaign=reto";
+        var play = document.createElement("a");
+        play.href = "https://play.google.com/store/apps/details?id=com.astroarcade.orbitrivals&" + utm +
+                    "&referrer=" + encodeURIComponent(utm + "&reto=" + reto);
+        play.textContent = "Google Play";
+        aviso.insertBefore(document.createTextNode(" "), aviso.firstChild);
+        aviso.insertBefore(play, aviso.firstChild);
+      }
+      aviso.insertAdjacentText("afterbegin", "Reto: " + reto.split(".")[2] + " puntos por batir. ");
+    }
   </script>
 </body>
 </html>
