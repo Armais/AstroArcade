@@ -1,0 +1,35 @@
+{
+  "juego": "orbit-rivals",
+  "version": "1.6.0",
+  "fecha": "2026-12-16",
+  "es": {
+    "titulo": "Los doce cadetes, rehechos, y el juego en línea al momento",
+    "cambios": [
+      "**Los doce cadetes, rehechos:** modelos nuevos para todos, para sus skins y para el personaje que te creas tú, con los emotes a juego y un icono nuevo.",
+      "**En línea, los minijuegos responden al momento**, aunque tu conexión sea lenta.",
+      "**Lo primero es jugar:** si abres el juego por primera vez, entras directo a **ESTAMPIDA**. La bienvenida viene después.",
+      "**La primera partida se aprende jugando:** Iris te señala dónde tocar y se calla en cuanto lo haces, y siempre ves lo que te falta para comprar un Núcleo.",
+      "**Retos por enlace:** comparte tu marca del **minijuego del día** y quien abra el enlace juega ese mismo minijuego contra ella.",
+      "**Torneo relámpago desde el podio:** al acabar una Clásica, tres minijuegos más con los mismos jugadores.",
+      "**Los avisos de tus amigos llegan al móvil** en Android con el juego cerrado, si los dejas encendidos. Y si has jugado en línea con tu grupo, **«¿Mañana a la misma hora?»** prepara la cita.",
+      "**La revancha contra Rex-7:** si te gana en tu primera partida, al día siguiente te espera.",
+      "**El sonido, más suave:** los efectos suenan más bajos y los zumbidos largos, más cortos.",
+      "**RADAR**: el camuflaje dura menos, así que las naves se ven más a menudo. En **DESPEGUE**, al apagarse la cuenta se ve en qué segundo iba."
+    ]
+  },
+  "en": {
+    "titulo": "All twelve cadets remade, and online play that responds right away",
+    "cambios": [
+      "**All twelve cadets, remade:** new models for everyone, for their skins and for the character you create, with emotes to match and a new icon.",
+      "**Online minigames respond right away**, even on a slow connection.",
+      "**Playing comes first:** the first time you open the game you go straight into **STAMPEDE**. The welcome comes later.",
+      "**Learn your first match by playing it:** Iris points at what to tap and goes quiet as soon as you do it, and you always see what you still need to buy a Core.",
+      "**Challenge links:** share your score in the **minigame of the day** and whoever opens the link plays that same minigame against it.",
+      "**Lightning tournament from the podium:** after a Classic match, three more minigames with the same players.",
+      "**Friend notifications reach your phone** on Android with the game closed, if you leave them on. And if you've played online with your group, **Same time tomorrow?** sets up the next one.",
+      "**The rematch against Rex-7:** lose to Rex-7 in your first match and the rematch is waiting for you the next day.",
+      "**Softer sound:** effects are quieter and the long hums are shorter.",
+      "**RADAR**: camouflage runs out sooner, so you see the ships more often. In **LIFTOFF**, when the countdown goes dark you can see which second it was on."
+    ]
+  }
+}
