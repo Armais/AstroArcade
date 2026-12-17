@@ -42,3 +42,9 @@ Al cambiar `css/site.css` o un `js/*.js`, se sube su `?v=` en todas las páginas
 
 Las imágenes, vídeos y capturas que cambian sin cambiar de nombre, igual: el `?v=` en todas las páginas que
 los enseñan (y, si es la tarjeta de un juego, `TARJETA_V` en `tools/novedades/generar.py`).
+
+## Imágenes de Orbit Rivals
+
+El vídeo de la portada, las capturas de su página y el kit de prensa salen del juego con
+`python tools/orbit-rivals/imagenes.py capturas prensa video` (qué necesita y qué queda a mano, en su docstring).
+Se rehacen cuando cambia a la vista lo que enseñan, como los cadetes nuevos de la 1.6.0.
