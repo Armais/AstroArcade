@@ -42,6 +42,9 @@ GRUPO_TESTERS = "https://groups.google.com/g/astroarcade-testers"
 EN_PORTADA = 3
 
 # Las rutas son desde la raiz de la web, sin la barra del principio
+# Version de la tarjeta (img/juegos/<juego>.webp) al cambiarla sin cambiarle el nombre: se guarda 7 dias (_headers).
+TARJETA_V = {"orbit-rivals": "?v=20261217"}
+
 JUEGOS = {
     "orbit-rivals": {
         "nombre": "Orbit Rivals",
@@ -249,7 +252,7 @@ def tarjeta(e, idioma, desde, nivel):
     juego = JUEGOS[e["juego"]]
     return f"""        <li class="novedad">
           <a href="{rel(desde, url_entrada(e, idioma))}">
-            <img src="{rel(desde, f"img/juegos/{e['juego']}.webp")}" alt="" width="1024" height="500" loading="lazy">
+            <img src="{rel(desde, f"img/juegos/{e['juego']}.webp{TARJETA_V.get(e['juego'], '')}")}" alt="" width="1024" height="500" loading="lazy">
             <div>
               <p class="novedad-meta"><strong>{esc(juego['nombre'])} {esc(e['version'])}</strong> · <time datetime="{e['fecha']}">{fecha_larga(e['fecha'], idioma)}</time></p>
               <h{nivel} class="novedad-titulo">{esc(e[idioma]['titulo'])}</h{nivel}>
@@ -385,7 +388,7 @@ def pagina_entrada(e, idioma, versiones):
     cuerpo = f"""    <article class="seccion seccion-pegada novedad-pagina" aria-labelledby="titulo-entrada">
       <p class="novedad-volver"><a href="{r(t['lista'])}">{t['volver']}</a></p>
       <div class="novedad-cabecera">
-        <img src="{r(f"img/juegos/{e['juego']}.webp")}" alt="" width="1024" height="500">
+        <img src="{r(f"img/juegos/{e['juego']}.webp{TARJETA_V.get(e['juego'], '')}")}" alt="" width="1024" height="500">
         <div>
           <p class="juego-genero"><a href="{r(juego[idioma]['pagina'])}">{esc(juego['nombre'])}</a> {esc(e['version'])} · <time datetime="{e['fecha']}">{fecha_larga(e['fecha'], idioma)}</time></p>
           <h1 id="titulo-entrada" class="titular"><span>{esc(titulo)}</span></h1>

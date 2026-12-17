@@ -39,3 +39,6 @@ notas en Google Play e itch.io. Lo piden también el `AGENTS.md` o `CLAUDE.md` r
 
 Al cambiar `css/site.css` o un `js/*.js`, se sube su `?v=` en todas las páginas (lo explica
 `_headers`). El generador copia esas versiones de `index.html`, así que después se regenera.
+
+Las imágenes, vídeos y capturas que cambian sin cambiar de nombre, igual: el `?v=` en todas las páginas que
+los enseñan (y, si es la tarjeta de un juego, `TARJETA_V` en `tools/novedades/generar.py`).
