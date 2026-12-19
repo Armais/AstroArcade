@@ -36,12 +36,28 @@
   .overlay h1 { margin: 0; font-weight: 300; font-size: clamp(28px, 6vw, 54px); letter-spacing: .04em; }
   .overlay p { margin: 0; max-width: 520px; line-height: 1.55; font-size: 17px; opacity: .85; }
   .overlay .small { font-size: 13px; opacity: .55; }
-  body.menu .hud, body.menu .bar { opacity: 0; pointer-events: none; }
+  .howto { position: fixed; top: 44px; left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 32px));
+    display: flex; flex-direction: column; gap: 5px; font-size: 14px; line-height: 1.35; pointer-events: none;
+    opacity: .85; transition: opacity .8s; }
+  .howto div { display: flex; gap: 10px; align-items: baseline; }
+  .howto b { flex: none; width: 18px; height: 18px; line-height: 18px; text-align: center; border-radius: 50%;
+    font-size: 11px; background: rgba(170, 190, 255, .2); border: 1px solid rgba(190, 205, 255, .45); }
+  .howto.hide { opacity: 0; }
+  @media (max-height: 480px) {
+    .howto { top: 34px; font-size: 12px; gap: 2px; }
+    .bar { gap: 6px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  }
+  body.menu .hud, body.menu .bar, body.menu .howto { opacity: 0; pointer-events: none; }
 </style>
 </head>
 <body class="menu">
 <canvas id="c"></canvas>
 <div class="hud"><div class="label" id="sky">Deep Winter · 1 / 3</div><div class="label">Prototype</div></div>
+<div class="howto" id="howto">
+  <div><b>1</b><span>Listen to the melody. Press “Listen again” to hear it as many times as you want.</span></div>
+  <div><b>2</b><span>Tap any star to hear its note. The higher the star, the higher the note.</span></div>
+  <div><b>3</b><span>Drag a line from the bright star to the star with the next note.</span></div>
+</div>
 <div class="name" id="name"></div>
 <div class="bar">
   <div class="dots" id="dots"></div>
@@ -147,9 +163,16 @@
   const later = (fn, s) => timers.push(setTimeout(fn, s * 1000));
   const clearTimers = () => { while (timers.length) clearTimeout(timers.pop()); };
 
+  // The constellation fits in the space left between the instructions and the bottom bar.
+  let BOX = null;
   function box() {
-    const S = Math.min(W * .9, H * .62, 760);
-    return { cx: W / 2, cy: H * .48, sx: S, sy: S * .72 };
+    if (!BOX || BOX.w !== W || BOX.h !== H) {
+      const top = $('howto').getBoundingClientRect().bottom + 16;
+      const bottom = document.querySelector('.bar').getBoundingClientRect().top - 34;
+      const S = Math.max(120, Math.min(W * .9, (bottom - top) / .72, 760));
+      BOX = { w: W, h: H, cx: W / 2, cy: (top + bottom) / 2, sx: S, sy: S * .72 };
+    }
+    return BOX;
   }
   function animate(lv, i, x, y, t, a) {
     if (lv.anim === 'sway') {
@@ -202,8 +225,9 @@
     state = 'play'; doneStart = finalT0 = tAnim = 1e9; tLevel = now();
     $('name').classList.remove('show');
     $('next').hidden = true; $('listen').hidden = false;
+    $('howto').classList.remove('hide');
     $('sky').textContent = `Deep Winter · ${i + 1} / ${LV.length}`;
-    updDots(); tip('Listen to the melody…');
+    updDots(); tip('Listen to the melody…'); BOX = null;
     later(() => listen(), .9);
   }
   function listen() {
@@ -237,7 +261,7 @@
   function complete() {
     const lv = LV[L], n = lv.notes.length;
     state = 'done'; doneStart = now(); finalT0 = doneStart + .7; tAnim = finalT0 + n * BEAT + .3;
-    $('listen').hidden = true; tip('');
+    $('listen').hidden = true; $('howto').classList.add('hide'); tip('');
     const T0 = AC.currentTime + .7, end = T0 + n * BEAT;
     lv.notes.forEach((m, j) => note(m, T0 + j * BEAT, .5, 2.6));
     [50, 57, 62, 66].forEach((m, j) => note(m, T0 + j * .06, .2, 4));
