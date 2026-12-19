@@ -50,7 +50,8 @@
 </div>
 <div class="overlay" id="intro">
   <h1>The night sky has gone quiet</h1>
-  <p>Every star keeps one note of a melody. Listen to it, then connect the stars in the order of the song to bring each constellation back to life.</p>
+  <p>Every star keeps one note of a melody, and the higher the star, the higher its note. Listen to the melody, then drag a line from star to star in the order of the song to bring each constellation back to life.</p>
+  <p>Tap any star to hear it. Only the line you draw counts.</p>
   <button id="start">Start</button>
   <p class="small">Prototype by Astro Arcade · sound on</p>
 </div>
@@ -117,18 +118,22 @@
   const BG = [];
   for (let i = 0; i < 320; i++) BG.push({ x: rnd(), y: rnd(), r: rnd() < .08 ? 1.6 : .5 + rnd() * .9, p: rnd() * 6.28, s: .4 + rnd() * 1.6, a: .25 + rnd() * .6 });
 
-  // Stars are listed in the order of the melody. Decoys hold notes that don't belong to it.
+  // The height of a star is its note: step 0 (bottom) is D4 and step 14 (top) is D6, on the D major scale.
+  // Stars are [x, step] in the order of the melody. Decoys sit on steps the melody never uses.
+  const SCALE = [62, 64, 66, 67, 69, 71, 73, 74, 76, 78, 79, 81, 83, 85, 86];
+  const stepY = s => 1 - s / 14;
   const LV = [
-    { name: 'The Kite', notes: [66, 69, 74, 78, 76, 71], close: 2, anim: 'sway',
-      pts: [[.24, .94], [.36, .8], [.5, .68], [.3, .38], [.5, .06], [.7, .38]],
-      decoys: [[.12, .6, 72], [.86, .72, 80]] },
-    { name: 'The Night Bird', notes: [74, 78, 81, 79, 76, 73, 71], anim: 'flap',
-      pts: [[.05, .40], [.2, .24], [.36, .36], [.5, .56], [.64, .36], [.8, .24], [.95, .40]],
-      decoys: [[.3, .8, 75], [.73, .82, 70]] },
-    { name: 'The Old Whale', notes: [62, 66, 69, 67, 64, 71, 73, 74], close: 1, anim: 'swim',
-      pts: [[.08, .28], [.22, .47], [.09, .66], [.42, .7], [.74, .7], [.93, .52], [.77, .3], [.46, .28]],
-      decoys: [[.56, .06, 65], [.28, .93, 72], [.9, .92, 77]] },
+    { name: 'The Kite', close: 2, anim: 'sway',
+      pts: [[.26, 0], [.37, 2], [.5, 4], [.3, 9], [.52, 12], [.72, 7]],
+      decoys: [[.12, 5], [.88, 11]] },
+    { name: 'The Night Bird', anim: 'flap',
+      pts: [[.05, 5], [.2, 11], [.36, 8], [.5, 3], [.64, 7], [.8, 12], [.95, 9]],
+      decoys: [[.28, 1], [.5, 10]] },
+    { name: 'The Old Whale', close: 1, anim: 'swim',
+      pts: [[.08, 10], [.22, 6], [.09, 1], [.42, 0], [.74, 2], [.93, 5], [.77, 9], [.46, 8]],
+      decoys: [[.55, 12], [.6, 3], [.3, 13]] },
   ];
+  for (const lv of LV) lv.notes = lv.pts.map(p => SCALE[p[1]]);
   const BEAT = 0.5, LISTEN_BEAT = 0.55;
 
   let state = 'intro', L = 0, k = 0, wrong = 0;
@@ -136,7 +141,7 @@
   let life = 0, lifeTarget = 0;
   let segT = [], flash = [], shake = [], wrongLine = null;
   let listenT0 = -99, listenN = 0;
-  let drag = null, lastDown = -1;
+  let drag = null, downStar = -1, hoverStar = -1;
   let shooting = [], nextShoot = now() + 4;
   const timers = [];
   const later = (fn, s) => timers.push(setTimeout(fn, s * 1000));
@@ -166,15 +171,15 @@
   }
   function starPos(i, t) {
     const lv = LV[L], n = lv.notes.length;
-    let x, y;
-    if (i < n) [x, y] = lv.pts[i]; else [x, y] = lv.decoys[i - n];
+    const [x0, s] = i < n ? lv.pts[i] : lv.decoys[i - n];
+    let x = x0, y = stepY(s);
     if (state === 'done' && i < n) [x, y] = animate(lv, i, x, y, t, Math.max(0, Math.min(1, (t - tAnim) / 2.5)));
     const b = box();
     let px = b.cx + (x - .5) * b.sx, py = b.cy + (y - .5) * b.sy;
     if (shake[i] != null) { const d = t - shake[i]; if (d < .4) px += Math.sin(d * 60) * 4 * (1 - d / .4); }
     return [px, py];
   }
-  const noteOf = i => { const lv = LV[L], n = lv.notes.length; return i < n ? lv.notes[i] : lv.decoys[i - n][2]; };
+  const noteOf = i => { const lv = LV[L], n = lv.notes.length; return SCALE[(i < n ? lv.pts[i] : lv.decoys[i - n])[1]]; };
   function hit(mx, my, t) {
     const lv = LV[L], tot = lv.notes.length + lv.decoys.length;
     let best = -1, bd = 34 * 34;
@@ -193,7 +198,7 @@
   }
   function startLevel(i) {
     clearTimers();
-    L = i; k = 0; wrong = 0; segT = []; flash = []; shake = []; wrongLine = null;
+    L = i; k = 1; wrong = 0; segT = []; flash = []; shake = []; wrongLine = null;
     state = 'play'; doneStart = finalT0 = tAnim = 1e9; tLevel = now();
     $('name').classList.remove('show');
     $('next').hidden = true; $('listen').hidden = false;
@@ -210,23 +215,24 @@
     later(() => {
       if (state !== 'listen') return;
       state = 'play';
-      tip(k === 0 ? 'Tap the glowing star to begin.' : 'Find the next note of the melody.');
+      tip(k === 1 ? 'Tap any star to hear it. Drag from the bright star to the next note.' : 'Drag from the bright star to the next note.');
     }, .15 + lv.notes.length * LISTEN_BEAT + .3);
   }
-  function tryStar(i) {
-    const lv = LV[L], n = lv.notes.length, t = now();
-    if (i < k) { play(noteOf(i), .3); flash[i] = t; return; }
+  // Hearing a star is free. Only a line dropped on a star counts as a try.
+  function preview(i) { play(noteOf(i), .42); flash[i] = now(); }
+  function attempt(i) {
+    const n = LV[L].notes.length, t = now();
+    if (i < k) return;
     if (i === k) {
-      play(noteOf(i), .55); flash[i] = t;
-      if (k > 0) segT[k - 1] = t;
+      note(noteOf(i) + 12, AC.currentTime + .02, .12, 1.6);
+      flash[i] = t; segT[k - 1] = t;
       k++; wrong = 0; updDots();
-      if (k === n) complete(); else tip('Find the next note of the melody.');
+      if (k === n) complete(); else tip('Drag from the bright star to the next note.');
       return;
     }
-    play(noteOf(i), .35); flash[i] = t; shake[i] = t;
-    if (k > 0) wrongLine = { a: k - 1, b: i, t };
+    shake[i] = t; wrongLine = { a: k - 1, b: i, t };
     wrong++;
-    tip(k === 0 ? 'Start with the glowing star.' : wrong >= 3 ? 'Not that one. Listen again, or follow the twinkling star.' : "That note doesn't fit the melody.");
+    tip(wrong >= 3 ? 'Not that one. Listen again, or look for the twinkling star.' : "That note doesn't fit the melody. Listen again if you need to.");
   }
   function complete() {
     const lv = LV[L], n = lv.notes.length;
@@ -260,23 +266,31 @@
   $('listen').onclick = () => listen();
   $('next').onclick = () => { if (L < LV.length - 1) startLevel(L + 1); else showEnd(); };
 
+  // Press on a star to hear it. Press on the bright star and drag: every star the line passes over
+  // sounds, and the star where you let go is your try.
   C.addEventListener('pointerdown', e => {
     if (state !== 'play') return;
     C.setPointerCapture(e.pointerId);
     drag = { x: e.clientX, y: e.clientY };
     const i = hit(e.clientX, e.clientY, now());
-    lastDown = i;
-    if (i >= 0) tryStar(i);
+    downStar = hoverStar = i;
+    if (i >= 0) preview(i);
   });
-  C.addEventListener('pointermove', e => { if (drag) { drag.x = e.clientX; drag.y = e.clientY; } });
+  C.addEventListener('pointermove', e => {
+    if (!drag) return;
+    drag.x = e.clientX; drag.y = e.clientY;
+    if (state !== 'play' || downStar !== k - 1) return;
+    const h = hit(e.clientX, e.clientY, now());
+    if (h !== hoverStar) { hoverStar = h; if (h >= 0 && h !== k - 1) preview(h); }
+  });
   C.addEventListener('pointerup', e => {
     const d = drag; drag = null;
-    if (!d || state !== 'play') return;
+    const from = downStar; downStar = hoverStar = -1;
+    if (!d || state !== 'play' || from !== k - 1) return;
     const i = hit(e.clientX, e.clientY, now());
-    if (i >= 0 && i !== lastDown) tryStar(i);
-    lastDown = -1;
+    if (i >= 0 && i !== from) attempt(i);
   });
-  C.addEventListener('pointercancel', () => { drag = null; });
+  C.addEventListener('pointercancel', () => { drag = null; downStar = hoverStar = -1; });
 
   // ---------- Drawing ----------
   function line(a, b, alpha, w, col) {
@@ -337,7 +351,7 @@
     }
     if (done && lv.close != null && t > finalT0 + n * BEAT)
       line(P[n - 1], P[lv.close], Math.min(1, (t - finalT0 - n * BEAT) / .8) * .9, 1.6, '190,210,255');
-    if (drag && state === 'play' && k > 0 && lastDown === k - 1) {
+    if (drag && state === 'play' && downStar === k - 1) {
       X.setLineDash([3, 7]); line(P[k - 1], [drag.x, drag.y], .45, 1.2, '190,210,255'); X.setLineDash([]);
     }
     if (wrongLine && t - wrongLine.t < .7) {
@@ -363,7 +377,7 @@
       g.addColorStop(0, `rgba(200,220,255,${Math.min(1, b * .45)})`); g.addColorStop(1, 'rgba(200,220,255,0)');
       X.fillStyle = g; X.beginPath(); X.arc(x, y, r * 6, 0, 6.283); X.fill();
       X.fillStyle = `rgba(245,248,255,${Math.min(1, b)})`; X.beginPath(); X.arc(x, y, r, 0, 6.283); X.fill();
-      if (!done && k === 0 && i === 0) {
+      if (!done && i === k - 1) {
         X.strokeStyle = `rgba(200,220,255,${.5 * appear})`; X.lineWidth = 1.2;
         X.beginPath(); X.arc(x, y, 11 + 3 * Math.sin(t * 2.5), 0, 6.283); X.stroke();
       }
