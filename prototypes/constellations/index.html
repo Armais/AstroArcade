@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Constellations · prototype · Astro Arcade</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+  html, body { margin: 0; height: 100%; background: #03040d; color: #e8ecff; overflow: hidden;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .hud { position: fixed; left: 0; right: 0; top: 0; display: flex; justify-content: space-between;
+    padding: 16px 20px; pointer-events: none; transition: opacity 1s; }
+  .label { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; opacity: .6; }
+  .name { position: fixed; left: 0; right: 0; top: 11%; text-align: center; pointer-events: none;
+    font-size: clamp(26px, 4.6vw, 46px); font-weight: 300; letter-spacing: .06em;
+    text-shadow: 0 0 24px rgba(160, 190, 255, .65); opacity: 0; transition: opacity 1.8s; }
+  .name.show { opacity: 1; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center;
+    gap: 12px; padding: 16px 16px calc(22px + env(safe-area-inset-bottom)); transition: opacity 1s; }
+  .tip { font-size: 15px; opacity: .78; text-align: center; min-height: 1.3em; }
+  .row { display: flex; gap: 10px; }
+  button { font: inherit; font-size: 15px; color: #e8ecff; cursor: pointer; padding: 10px 22px;
+    background: rgba(120, 140, 255, .13); border: 1px solid rgba(170, 185, 255, .38); border-radius: 999px; }
+  button:hover { background: rgba(120, 140, 255, .24); }
+  button[hidden] { display: none; }
+  .dots { display: flex; gap: 7px; height: 8px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(200, 210, 255, .18); transition: all .4s; }
+  .dots i.on { background: #cfe0ff; box-shadow: 0 0 8px #9fc0ff; }
+  .overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px; padding: 24px; text-align: center; transition: opacity 1.2s;
+    background: radial-gradient(ellipse at center, rgba(3, 4, 13, .45), rgba(3, 4, 13, .85)); }
+  .overlay.hide { opacity: 0; pointer-events: none; }
+  .overlay h1 { margin: 0; font-weight: 300; font-size: clamp(28px, 6vw, 54px); letter-spacing: .04em; }
+  .overlay p { margin: 0; max-width: 520px; line-height: 1.55; font-size: 17px; opacity: .85; }
+  .overlay .small { font-size: 13px; opacity: .55; }
+  body.menu .hud, body.menu .bar { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body class="menu">
+<canvas id="c"></canvas>
+<div class="hud"><div class="label" id="sky">Deep Winter · 1 / 3</div><div class="label">Prototype</div></div>
+<div class="name" id="name"></div>
+<div class="bar">
+  <div class="dots" id="dots"></div>
+  <div class="tip" id="tip"></div>
+  <div class="row"><button id="listen">Listen again</button><button id="next" hidden>Next constellation</button></div>
+</div>
+<div class="overlay" id="intro">
+  <h1>The night sky has gone quiet</h1>
+  <p>Every star keeps one note of a melody. Listen to it, then connect the stars in the order of the song to bring each constellation back to life.</p>
+  <button id="start">Start</button>
+  <p class="small">Prototype by Astro Arcade · sound on</p>
+</div>
+<div class="overlay hide" id="end">
+  <h1>The winter sky sings again</h1>
+  <p>That's the whole prototype. In the full game every star would hold a note from a real piano piece, and each album would be a sky of its own.</p>
+  <button id="again">Play again</button>
+  <p class="small">Prototype by Astro Arcade · placeholder melodies played with a simple synth</p>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const now = () => performance.now() / 1000;
+  const C = $('c'), X = C.getContext('2d');
+  let W = 0, H = 0;
+  function resize() {
+    const d = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    C.width = Math.round(W * d); C.height = Math.round(H * d);
+    X.setTransform(d, 0, 0, d, 0, 0);
+  }
+  addEventListener('resize', resize); resize();
+
+  // ---------- Sound: a soft piano-like synth with a generated reverb ----------
+  let AC = null, master = null;
+  function audioInit() {
+    if (AC) return;
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    const comp = AC.createDynamicsCompressor(); comp.connect(AC.destination);
+    master = AC.createGain(); master.gain.value = 0.8;
+    const len = Math.floor(AC.sampleRate * 3.2), buf = AC.createBuffer(2, len, AC.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+    }
+    const rev = AC.createConvolver(); rev.buffer = buf;
+    const wet = AC.createGain(); wet.gain.value = 0.4;
+    const dry = AC.createGain(); dry.gain.value = 0.8;
+    master.connect(dry); dry.connect(comp);
+    master.connect(rev); rev.connect(wet); wet.connect(comp);
+  }
+  function note(m, t, vel, dur) {
+    if (!AC) return;
+    const f = 440 * Math.pow(2, (m - 69) / 12);
+    const g = AC.createGain(), lp = AC.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = Math.min(9000, f * 6);
+    g.connect(lp); lp.connect(master);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vel * 0.35, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(vel * 0.11, t + 0.4);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    for (const [k, a] of [[1, 1], [2, .42], [3, .18], [4, .08], [6, .03]]) {
+      const o = AC.createOscillator(), og = AC.createGain();
+      o.type = 'sine'; o.frequency.value = f * k * (1 + 0.0007 * (k - 1));
+      og.gain.value = a; o.connect(og); og.connect(g);
+      o.start(t); o.stop(t + dur + 0.05);
+    }
+  }
+  const play = (m, vel) => note(m, AC ? AC.currentTime + 0.01 : 0, vel, 2.4);
+
+  // ---------- Sky ----------
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647, (seed - 1) / 2147483646);
+  const BG = [];
+  for (let i = 0; i < 320; i++) BG.push({ x: rnd(), y: rnd(), r: rnd() < .08 ? 1.6 : .5 + rnd() * .9, p: rnd() * 6.28, s: .4 + rnd() * 1.6, a: .25 + rnd() * .6 });
+
+  // Stars are listed in the order of the melody. Decoys hold notes that don't belong to it.
+  const LV = [
+    { name: 'The Kite', notes: [66, 69, 74, 78, 76, 71], close: 2, anim: 'sway',
+      pts: [[.24, .94], [.36, .8], [.5, .68], [.3, .38], [.5, .06], [.7, .38]],
+      decoys: [[.12, .6, 72], [.86, .72, 80]] },
+    { name: 'The Night Bird', notes: [74, 78, 81, 79, 76, 73, 71], anim: 'flap',
+      pts: [[.05, .40], [.2, .24], [.36, .36], [.5, .56], [.64, .36], [.8, .24], [.95, .40]],
+      decoys: [[.3, .8, 75], [.73, .82, 70]] },
+    { name: 'The Old Whale', notes: [62, 66, 69, 67, 64, 71, 73, 74], close: 1, anim: 'swim',
+      pts: [[.08, .28], [.22, .47], [.09, .66], [.42, .7], [.74, .7], [.93, .52], [.77, .3], [.46, .28]],
+      decoys: [[.56, .06, 65], [.28, .93, 72], [.9, .92, 77]] },
+  ];
+  const BEAT = 0.5, LISTEN_BEAT = 0.55;
+
+  let state = 'intro', L = 0, k = 0, wrong = 0;
+  let tLevel = 0, doneStart = 1e9, finalT0 = 1e9, tAnim = 1e9;
+  let life = 0, lifeTarget = 0;
+  let segT = [], flash = [], shake = [], wrongLine = null;
+  let listenT0 = -99, listenN = 0;
+  let drag = null, lastDown = -1;
+  let shooting = [], nextShoot = now() + 4;
+  const timers = [];
+  const later = (fn, s) => timers.push(setTimeout(fn, s * 1000));
+  const clearTimers = () => { while (timers.length) clearTimeout(timers.pop()); };
+
+  function box() {
+    const S = Math.min(W * .9, H * .62, 760);
+    return { cx: W / 2, cy: H * .48, sx: S, sy: S * .72 };
+  }
+  function animate(lv, i, x, y, t, a) {
+    if (lv.anim === 'sway') {
+      const ang = .07 * Math.sin(t * 1.2) * a, px = .5, py = .45, dx = x - px, dy = y - py;
+      const tail = i <= 1 ? Math.sin(t * 1.8 + i) * .05 * a : 0;
+      return [px + dx * Math.cos(ang) - dy * Math.sin(ang) + tail, py + dx * Math.sin(ang) + dy * Math.cos(ang)];
+    }
+    if (lv.anim === 'flap') {
+      const f = Math.sin(t * 2.4), w = Math.abs(x - .5) * 2;
+      return [x, y + (-f * .13 * w + (i === 3 ? f * .03 : 0) + Math.sin(t * .7) * .015) * a];
+    }
+    if (lv.anim === 'swim') {
+      let dy = Math.sin(t * .9) * .025;
+      if (i === 0 || i === 2) dy += Math.sin(t * 1.7) * .07;
+      if (i === 1) dy += Math.sin(t * 1.7) * .02;
+      return [x + Math.sin(t * .5) * .01 * a, y + dy * a];
+    }
+    return [x, y];
+  }
+  function starPos(i, t) {
+    const lv = LV[L], n = lv.notes.length;
+    let x, y;
+    if (i < n) [x, y] = lv.pts[i]; else [x, y] = lv.decoys[i - n];
+    if (state === 'done' && i < n) [x, y] = animate(lv, i, x, y, t, Math.max(0, Math.min(1, (t - tAnim) / 2.5)));
+    const b = box();
+    let px = b.cx + (x - .5) * b.sx, py = b.cy + (y - .5) * b.sy;
+    if (shake[i] != null) { const d = t - shake[i]; if (d < .4) px += Math.sin(d * 60) * 4 * (1 - d / .4); }
+    return [px, py];
+  }
+  const noteOf = i => { const lv = LV[L], n = lv.notes.length; return i < n ? lv.notes[i] : lv.decoys[i - n][2]; };
+  function hit(mx, my, t) {
+    const lv = LV[L], tot = lv.notes.length + lv.decoys.length;
+    let best = -1, bd = 34 * 34;
+    for (let i = 0; i < tot; i++) {
+      const [x, y] = starPos(i, t), d = (x - mx) ** 2 + (y - my) ** 2;
+      if (d < bd) { bd = d; best = i; }
+    }
+    return best;
+  }
+
+  // ---------- Game flow ----------
+  const tip = s => { $('tip').textContent = s; };
+  function updDots() {
+    const n = LV[L].notes.length;
+    $('dots').innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i < k ? 'on' : ''}"></i>`).join('');
+  }
+  function startLevel(i) {
+    clearTimers();
+    L = i; k = 0; wrong = 0; segT = []; flash = []; shake = []; wrongLine = null;
+    state = 'play'; doneStart = finalT0 = tAnim = 1e9; tLevel = now();
+    $('name').classList.remove('show');
+    $('next').hidden = true; $('listen').hidden = false;
+    $('sky').textContent = `Deep Winter · ${i + 1} / ${LV.length}`;
+    updDots(); tip('Listen to the melody…');
+    later(() => listen(), .9);
+  }
+  function listen() {
+    if (state !== 'play') return;
+    state = 'listen';
+    const lv = LV[L], T0 = AC.currentTime + .15;
+    lv.notes.forEach((m, j) => note(m, T0 + j * LISTEN_BEAT, .45, 2.4));
+    listenT0 = now() + .15; listenN = lv.notes.length;
+    later(() => {
+      if (state !== 'listen') return;
+      state = 'play';
+      tip(k === 0 ? 'Tap the glowing star to begin.' : 'Find the next note of the melody.');
+    }, .15 + lv.notes.length * LISTEN_BEAT + .3);
+  }
+  function tryStar(i) {
+    const lv = LV[L], n = lv.notes.length, t = now();
+    if (i < k) { play(noteOf(i), .3); flash[i] = t; return; }
+    if (i === k) {
+      play(noteOf(i), .55); flash[i] = t;
+      if (k > 0) segT[k - 1] = t;
+      k++; wrong = 0; updDots();
+      if (k === n) complete(); else tip('Find the next note of the melody.');
+      return;
+    }
+    play(noteOf(i), .35); flash[i] = t; shake[i] = t;
+    if (k > 0) wrongLine = { a: k - 1, b: i, t };
+    wrong++;
+    tip(k === 0 ? 'Start with the glowing star.' : wrong >= 3 ? 'Not that one. Listen again, or follow the twinkling star.' : "That note doesn't fit the melody.");
+  }
+  function complete() {
+    const lv = LV[L], n = lv.notes.length;
+    state = 'done'; doneStart = now(); finalT0 = doneStart + .7; tAnim = finalT0 + n * BEAT + .3;
+    $('listen').hidden = true; tip('');
+    const T0 = AC.currentTime + .7, end = T0 + n * BEAT;
+    lv.notes.forEach((m, j) => note(m, T0 + j * BEAT, .5, 2.6));
+    [50, 57, 62, 66].forEach((m, j) => note(m, T0 + j * .06, .2, 4));
+    [47, 54, 59, 62].forEach((m, j) => note(m, T0 + Math.floor(n / 2) * BEAT + j * .06, .17, 4));
+    [50, 57, 62, 66, 69].forEach((m, j) => note(m, end + j * .07, .22, 5));
+    [86, 90, 93, 98].forEach((m, j) => note(m, end + .25 + j * .12, .16, 2.2));
+    lifeTarget = (L + 1) / LV.length;
+    later(() => { $('name').textContent = lv.name; $('name').classList.add('show'); tip('The constellation remembers its song.'); }, .7 + n * BEAT + .2);
+    later(() => { $('next').textContent = L < LV.length - 1 ? 'Next constellation' : 'Finish'; $('next').hidden = false; }, .7 + n * BEAT + 2.2);
+  }
+  function showEnd() {
+    clearTimers(); state = 'end';
+    document.body.classList.add('menu'); $('name').classList.remove('show');
+    $('end').classList.remove('hide');
+  }
+
+  $('start').onclick = () => {
+    audioInit(); if (AC.state === 'suspended') AC.resume();
+    $('intro').classList.add('hide'); document.body.classList.remove('menu');
+    startLevel(0);
+  };
+  $('again').onclick = () => {
+    $('end').classList.add('hide'); document.body.classList.remove('menu');
+    lifeTarget = 0; startLevel(0);
+  };
+  $('listen').onclick = () => listen();
+  $('next').onclick = () => { if (L < LV.length - 1) startLevel(L + 1); else showEnd(); };
+
+  C.addEventListener('pointerdown', e => {
+    if (state !== 'play') return;
+    C.setPointerCapture(e.pointerId);
+    drag = { x: e.clientX, y: e.clientY };
+    const i = hit(e.clientX, e.clientY, now());
+    lastDown = i;
+    if (i >= 0) tryStar(i);
+  });
+  C.addEventListener('pointermove', e => { if (drag) { drag.x = e.clientX; drag.y = e.clientY; } });
+  C.addEventListener('pointerup', e => {
+    const d = drag; drag = null;
+    if (!d || state !== 'play') return;
+    const i = hit(e.clientX, e.clientY, now());
+    if (i >= 0 && i !== lastDown) tryStar(i);
+    lastDown = -1;
+  });
+  C.addEventListener('pointercancel', () => { drag = null; });
+
+  // ---------- Drawing ----------
+  function line(a, b, alpha, w, col) {
+    if (alpha <= 0) return;
+    X.beginPath(); X.moveTo(a[0], a[1]); X.lineTo(b[0], b[1]);
+    X.strokeStyle = `rgba(${col},${alpha * .22})`; X.lineWidth = w * 5; X.stroke();
+    X.strokeStyle = `rgba(${col},${alpha})`; X.lineWidth = w; X.stroke();
+  }
+  // The aurora is drawn as soft curtains on a tiny canvas and scaled up, which blurs it for free.
+  const AU = document.createElement('canvas'), AX = AU.getContext('2d');
+  AU.width = 96; AU.height = 54;
+  function aurora(t) {
+    const w = AU.width, h = AU.height, thick = h * .24;
+    AX.setTransform(1, 0, 0, 1, 0, 0); AX.globalAlpha = 1; AX.clearRect(0, 0, w, h);
+    for (let b = 0; b < 2; b++) {
+      const c = b ? '120,190,255' : '110,255,200';
+      const g = AX.createLinearGradient(0, 0, 0, thick);
+      g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(.45, `rgba(${c},1)`); g.addColorStop(1, `rgba(${c},0)`);
+      AX.fillStyle = g;
+      for (let x = 0; x < w; x++) {
+        const top = h * (.1 + b * .08) + Math.sin(x * .07 + t * .25 + b * 1.7) * h * .06 + Math.sin(x * .19 - t * .18 + b) * h * .025;
+        AX.globalAlpha = .16 * life * (.5 + .5 * Math.sin(x * .35 + t * .6 + b * 2));
+        AX.setTransform(1, 0, 0, 1, x, top); AX.fillRect(0, 0, 1, thick);
+      }
+    }
+    X.drawImage(AU, 0, 0, W, H);
+  }
+  function shootingStars(t) {
+    if (t > nextShoot) {
+      shooting.push({ x: W * (.15 + Math.random() * .8), y: H * Math.random() * .35, vx: -(300 + Math.random() * 250), vy: 120 + Math.random() * 80, t });
+      nextShoot = t + (10 - 7 * life) * (.6 + Math.random() * .8);
+    }
+    shooting = shooting.filter(s => t - s.t < 1.1);
+    for (const s of shooting) {
+      const d = t - s.t, x = s.x + s.vx * d, y = s.y + s.vy * d, a = Math.sin(Math.PI * d / 1.1) * .8;
+      const g = X.createLinearGradient(x, y, x - s.vx * .18, y - s.vy * .18);
+      g.addColorStop(0, `rgba(230,240,255,${a})`); g.addColorStop(1, 'rgba(230,240,255,0)');
+      X.strokeStyle = g; X.lineWidth = 1.6;
+      X.beginPath(); X.moveTo(x, y); X.lineTo(x - s.vx * .18, y - s.vy * .18); X.stroke();
+    }
+  }
+  function drawLevel(t) {
+    const lv = LV[L], n = lv.notes.length, tot = n + lv.decoys.length, done = state === 'done';
+    const appear = Math.max(0, Math.min(1, (t - tLevel) / 1.2));
+    const P = []; for (let i = 0; i < tot; i++) P.push(starPos(i, t));
+    let pulse = 0;
+    const ph = (t - listenT0) / LISTEN_BEAT;
+    if (ph >= 0 && ph < listenN) pulse = Math.exp(-(ph - Math.floor(ph)) * 4);
+
+    X.lineCap = 'round';
+    for (let j = 0; j < k - 1; j++) {
+      let a = Math.min(1, (t - segT[j]) / .5) * .55;
+      if (done) {
+        const tj = finalT0 + (j + 1) * BEAT;
+        if (t >= tj) a = .85 + .15 * Math.sin(t * 1.5 + j) + Math.max(0, 1 - (t - tj) / .8) * .6;
+      }
+      line(P[j], P[j + 1], a, 1.6, '190,210,255');
+    }
+    if (done && lv.close != null && t > finalT0 + n * BEAT)
+      line(P[n - 1], P[lv.close], Math.min(1, (t - finalT0 - n * BEAT) / .8) * .9, 1.6, '190,210,255');
+    if (drag && state === 'play' && k > 0 && lastDown === k - 1) {
+      X.setLineDash([3, 7]); line(P[k - 1], [drag.x, drag.y], .45, 1.2, '190,210,255'); X.setLineDash([]);
+    }
+    if (wrongLine && t - wrongLine.t < .7) {
+      X.setLineDash([4, 6]); line(P[wrongLine.a], P[wrongLine.b], (1 - (t - wrongLine.t) / .7) * .7, 1.4, '255,140,155'); X.setLineDash([]);
+    }
+
+    for (let i = 0; i < tot; i++) {
+      const [x, y] = P[i];
+      let b = .55, r = 2.4;
+      if (i < k) { b = 1; r = 3.4; }
+      const f = flash[i] != null ? Math.max(0, 1 - (t - flash[i]) / .9) : 0;
+      b += f * .8; r += f * 2.5; b += pulse * .45;
+      if (!done && i === k && wrong >= 3) b += .5 * (.5 + .5 * Math.sin(t * 6));
+      if (done) {
+        if (i >= n) b *= Math.max(.1, 1 - (t - doneStart) / 1.5);
+        else {
+          const tj = finalT0 + i * BEAT;
+          if (t >= tj) { const e = Math.max(0, 1 - (t - tj) / .7); b = 1 + e; r = 3.6 + e * 3; }
+        }
+      }
+      b *= appear;
+      const g = X.createRadialGradient(x, y, 0, x, y, r * 6);
+      g.addColorStop(0, `rgba(200,220,255,${Math.min(1, b * .45)})`); g.addColorStop(1, 'rgba(200,220,255,0)');
+      X.fillStyle = g; X.beginPath(); X.arc(x, y, r * 6, 0, 6.283); X.fill();
+      X.fillStyle = `rgba(245,248,255,${Math.min(1, b)})`; X.beginPath(); X.arc(x, y, r, 0, 6.283); X.fill();
+      if (!done && k === 0 && i === 0) {
+        X.strokeStyle = `rgba(200,220,255,${.5 * appear})`; X.lineWidth = 1.2;
+        X.beginPath(); X.arc(x, y, 11 + 3 * Math.sin(t * 2.5), 0, 6.283); X.stroke();
+      }
+    }
+  }
+  function frame() {
+    const t = now();
+    life += (lifeTarget - life) * .01;
+    const g = X.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#03040d'); g.addColorStop(.6, '#0a0f2e');
+    g.addColorStop(1, `rgb(${18 + life * 14 | 0},${22 + life * 16 | 0},${58 + life * 20 | 0})`);
+    X.fillStyle = g; X.fillRect(0, 0, W, H);
+    if (life > .01) aurora(t);
+    X.fillStyle = '#dfe7ff';
+    for (const s of BG) {
+      X.globalAlpha = s.a * (.55 + .45 * Math.sin(t * s.s + s.p)) * (.55 + life * .45);
+      X.beginPath(); X.arc(s.x * W, s.y * H, s.r, 0, 6.283); X.fill();
+    }
+    X.globalAlpha = 1;
+    shootingStars(t);
+    if (state !== 'intro' && state !== 'end') drawLevel(t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
