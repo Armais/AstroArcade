@@ -1,0 +1,33 @@
+{
+  "juego": "orbit-rivals",
+  "version": "1.7.0",
+  "fecha": "2026-12-21",
+  "es": {
+    "titulo": "Música nueva, la historia reescrita y en línea sin micro",
+    "cambios": [
+      "**Música nueva:** todos los temas, rehechos, con dos versiones por familia de minijuegos y uno de Navidad en el menú hasta el 6 de enero. Se acelera en los últimos 10 segundos y en la última ronda, y baja cuando alguien habla en el chat de voz.",
+      "**La historia, reescrita**, con un final en el que decides tú qué hacer con el Núcleo.",
+      "**En línea sin micro:** con **Ahora no** o **Jugar sin micro** juegas sin voz, y la enciendes luego en **Opciones**.",
+      "**Primero se juega:** en un dispositivo nuevo, los términos y la fecha de nacimiento salen después de los tutoriales.",
+      "**Tutoriales más claros:** **ESTAMPIDA** avisa de que es el tutorial, explica cómo se juega y espera a que pulses para empezar. **Saltar tutorial** está arriba a la izquierda.",
+      "**Volver**, siempre arriba a la izquierda, y lo que tienes que hacer, a la vista toda la partida (en los minijuegos, también los controles).",
+      "**Menos ruido en pantalla:** Iris solo avisa de lo que pasa en ese momento y quitamos los rótulos que sobraban.",
+      "**GIGANTE**: el robot va más rápido. **CAÍDA LIBRE**, más ágil y con la diana a la vista.",
+      "Los personajes ya no se solapan en la salida. En la web, si sales de la pantalla completa en plena partida, la partida se para."
+    ]
+  },
+  "en": {
+    "titulo": "New music, the story rewritten and online play without a mic",
+    "cambios": [
+      "**New music:** every theme remade, with two versions for each family of minigames and a Christmas menu theme until January 6. It speeds up in the last 10 seconds and in the final round, and gets quieter when someone talks in voice chat.",
+      "**The story, rewritten**, with an ending where you decide what to do with the Core.",
+      "**Online without a mic:** with **Not now** or **Play without mic** you play without voice, and you can turn it on later in **Options**.",
+      "**Playing comes first:** on a new device, the terms and your date of birth come after the tutorials.",
+      "**Clearer tutorials:** **STAMPEDE** tells you it's the tutorial, explains how to play and waits for you to start. **Skip tutorial** is at the top left.",
+      "**Back** is always at the top left, and what you have to do stays on screen all match (in minigames, the controls too).",
+      "**Less clutter on screen:** Iris only tells you about what's happening right now, and we removed the labels nobody needed.",
+      "**GIANT**: the robot is faster. **FREE FALL** is more agile and the target stays in view.",
+      "Characters no longer overlap at the start. On the web, if you leave fullscreen in the middle of a match, the match pauses."
+    ]
+  }
+}
