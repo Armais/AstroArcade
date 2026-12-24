@@ -25,7 +25,8 @@ if (-not $Admin) {
         & $git -C $repo checkout main
         if ($LASTEXITCODE) { throw 'Ha fallado el checkout' }
     }
-    Copy-Item "$PSScriptRoot\actualizar.ps1" $web -Force
+    Copy-Item "$PSScriptRoot\actualizar.ps1", "$PSScriptRoot\juegos.ps1" $web -Force
+    New-Item -ItemType Directory -Force "$web\juegos" | Out-Null
 
     $CaddyExe = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\CaddyServer.Caddy*\caddy.exe" |
         Select-Object -First 1 -ExpandProperty FullName

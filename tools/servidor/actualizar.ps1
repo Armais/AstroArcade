@@ -1,4 +1,5 @@
-# Trae main a C:\web\astroarcade. Lo ejecuta cada 5 minutos la tarea "AstroArcade - actualizar web".
+# Trae main a C:\web\astroarcade y las versiones nuevas de los juegos a C:\web\juegos.
+# Lo ejecuta cada 5 minutos la tarea "AstroArcade - actualizar web".
 # instalar.ps1 lo copia a C:\web. Registro: C:\web\logs\actualizar.log (solo cambios y errores).
 $repo = 'C:\web\astroarcade'
 $log = 'C:\web\logs\actualizar.log'
@@ -17,4 +18,8 @@ if ($codigo -ne 0) {
 } elseif ($antes -ne $despues) {
     Add-Content $log "$fecha publicado $antes -> $despues"
 }
+
+$juegos = & "$PSScriptRoot\juegos.ps1" 2>&1 | ForEach-Object { "$_" }
+if ($LASTEXITCODE) { $codigo = $LASTEXITCODE }
+$juegos | ForEach-Object { Add-Content $log "$fecha $_" }
 exit $codigo

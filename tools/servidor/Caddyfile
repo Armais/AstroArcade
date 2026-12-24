@@ -29,13 +29,31 @@
 
 	# Mismas caches que _headers del repo: si cambia alli, se cambia aqui
 	@estaticos path /css/* /js/* /fonts/* /img/* /video/* /audio/*
-	@resto not path /css/* /js/* /fonts/* /img/* /video/* /audio/*
+	@resto not path /css/* /js/* /fonts/* /img/* /video/* /audio/* /juegos/*
 	header @resto Cache-Control "public, max-age=0, must-revalidate"
 	header @estaticos Cache-Control "public, max-age=604800"
+
+	# Los juegos no estan en el repo: juegos.ps1 los pone en C:/web/juegos. Lo que va en la carpeta de
+	# una version no cambia nunca y pesa mucho: el navegador se lo queda. Lo demas se comprueba siempre
+	handle_path /juegos/* {
+		root * C:/web/juegos
+		@version path_regexp ^/[^/]+/[^/]+/.
+		@fijo not path_regexp ^/[^/]+/[^/]+/.
+		header @version Cache-Control "public, max-age=31536000, immutable"
+		header @fijo Cache-Control "public, max-age=0, must-revalidate"
+		# Sin tipo propio, Caddy pone application/x-gzip y Firefox no lo descomprime
+		@datos path *.data
+		header @datos Content-Type application/octet-stream
+		header X-Robots-Tag noindex
+		file_server {
+			precompressed gzip
+		}
+	}
 
 	file_server
 
 	handle_errors {
+		root * C:/web/astroarcade
 		header Cache-Control "no-store"
 		rewrite * /404.html
 		file_server

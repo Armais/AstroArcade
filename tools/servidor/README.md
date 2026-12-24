@@ -5,7 +5,8 @@ intermediario.
 
 ```
 visitante → DNS de Hostinger (IP de casa) → router (puertos 80 y 443) → Caddy → C:\web\astroarcade (la web)
-                                                                              → 127.0.0.1:<puerto> (cada juego)
+                                                                              → C:\web\juegos (los juegos del navegador)
+                                                                              → 127.0.0.1:<puerto> (el servidor de cada juego)
 ```
 
 **Estado (24-12-2026):** el dominio ya apunta a este PC. Queda quitar Cloudflare (paso 5), no antes del
@@ -35,9 +36,38 @@ El repo es público: no escribir aquí la IP de casa, contraseñas ni tokens.
 
 | Si cambia… | Hay que… |
 |---|---|
-| `Caddyfile`, `actualizar.ps1` o `dns.ps1` | Ejecutar otra vez `instalar.ps1`: valida el `Caddyfile` y recarga Caddy sin cortes. Solo lo reinicia si cambia la versión de Caddy |
+| `Caddyfile`, `actualizar.ps1`, `juegos.ps1` o `dns.ps1` | Ejecutar otra vez `instalar.ps1`: valida el `Caddyfile` y recarga Caddy sin cortes. Solo lo reinicia si cambia la versión de Caddy |
 | `_headers` (solo lo lee Pages) | Hacer el mismo cambio en `Caddyfile` y ejecutar `instalar.ps1` |
 | Un fichero nuevo del repo que no deba publicarse | Añadirlo a `@privado` en `Caddyfile` y a la lista `sparse-checkout` de `instalar.ps1`; después, `git -C C:\web\astroarcade sparse-checkout add '!/ruta'` |
+
+## Juegos del navegador
+
+Las páginas «Jugar» cargan el juego de `https://astroarcade.es/juegos/<juego>/`, sin itch.io. Las builds pesan
+demasiado para el repo: el zip de cada versión va en las
+[releases de GitHub](https://github.com/Armais/AstroArcade/releases) y `juegos.txt` dice cuál se sirve.
+
+**Publicar una versión**, desde cualquier PC con este repo y `gh`, con el mismo zip que se sube a itch.io:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\servidor\publicar-juego.ps1 orbit-rivals 1.7.0 OrbitRivals-web.zip
+git commit -am "Orbit Rivals 1.7.0 en el navegador"; git push
+```
+
+En 5 minutos, más lo que tarde en bajar el zip, el servidor la pone; hasta entonces se sigue jugando a la
+anterior. `actualizar.log` lo apunta. Una build nueva de la misma versión se llama `1.7.0-2`. **Deshacerla:**
+`git revert` de ese commit y push.
+
+**Añadir un juego:** su página `<juego>/jugar/` y `en/<juego>/play/`, copiadas de las de otro, y publicarlo igual.
+
+Lo que hay que saber:
+
+- **Lo guardado en el navegador depende de la dirección.** No cambiar `/juegos/<juego>/`, el dominio ni el
+  nombre que `juegos.ps1` le pone a la base de datos: los jugadores perderían su partida.
+- **Entrar con Google en Orbit Rivals** pide que `https://astroarcade.es/juegos/orbit-rivals/login.html` esté en
+  Supabase → Authentication → URL Configuration → Redirect URLs.
+- **La subida de casa es el límite.** Orbit Rivals son 114 MB comprimido y Cotton vs Ants 145 MB, solo la primera
+  vez y con cada versión. El 24-12-2026, con el PC por Wi-Fi de 2,4 GHz, la subida era de 19 Mbps: casi un minuto
+  para un jugador solo, y se reparte entre los que descarguen a la vez y las partidas en línea. Mejor por cable.
 
 ## Servidores de los juegos
 
@@ -71,17 +101,18 @@ El router no deja abrir `https://astroarcade.es` desde la propia red. En cualqui
 con la IP local del PC: `http://<IP local>`, que sale con `ipconfig`. Es la misma web, sin candado, y con
 `http://` delante. En el propio PC también vale <http://localhost:8080>.
 
-Por la IP solo sale la web, no los juegos.
+Por la IP sale la web con los juegos del navegador, pero no los servidores de los juegos.
 
 ## Qué hay instalado
 
 | Pieza | Dónde |
 |---|---|
 | Copia publicada (solo se lee) | `C:\web\astroarcade`; sus datos de git, en `C:\web\astroarcade.git` |
+| Juegos del navegador | `C:\web\juegos\<juego>`: la versión puesta y la anterior. Los pone `C:\web\juegos.ps1` |
 | Caddy y su configuración | `C:\Program Files\Caddy`; servicio `caddy`, con la cuenta LocalService |
 | Control de Caddy (para recargarlo) | `C:\ProgramData\AstroArcade-caddy`, que solo abren un administrador y Caddy |
 | Certificados HTTPS | Los pide y renueva Caddy solo. Necesita los puertos 80 y 443 abiertos |
-| Publicar los cambios de `main` | Tarea `AstroArcade - actualizar web`, cada 5 minutos: `C:\web\actualizar.ps1` |
+| Publicar los cambios de `main` y los juegos | Tarea `AstroArcade - actualizar web`, cada 5 minutos: `C:\web\actualizar.ps1` |
 | Mantener la IP en Hostinger | Tarea `AstroArcade - actualizar IP`, cada 5 minutos: `C:\Program Files\AstroArcade\dns.ps1` |
 | Token de Hostinger | `C:\ProgramData\AstroArcade\hostinger.token`, que solo lee un administrador y la tarea |
 | Cortafuegos | Dos reglas `AstroArcade web`, solo para Caddy |
@@ -190,7 +221,9 @@ Get-Content C:\web\logs\caddy.log -Tail 20
   es el router: los puertos o la IP reservada.
 - **Va desde fuera y no desde casa:** es lo normal, el router no deja entrar por la IP pública desde dentro.
   Mirar «Verla desde casa».
-- **La web va y un juego no:** `curl.exe http://127.0.0.1:<puerto>` en el PC. Si no contesta, es el servidor
+- **Un juego del navegador no carga:** tiene que existir `C:\web\juegos\<juego>\index.html`. Si no, el motivo está
+  en `actualizar.log`.
+- **La web va y el servidor de un juego no:** `curl.exe http://127.0.0.1:<puerto>` en el PC. Si no contesta, es el servidor
   de ese juego.
 - **Aviso de certificado:** Caddy no ha podido pedirlo. Tienen que llegar los puertos 80 y 443; el motivo
   está en `caddy.log`.

@@ -1,0 +1,3 @@
+# La versión de cada juego que se juega en astroarcade.es: juego, versión y SHA-256 de su zip.
+# El zip está en https://github.com/Armais/AstroArcade/releases/tag/<juego>-<versión>
+# Lo escribe publicar-juego.ps1. Para volver a una versión anterior, git revert de su commit.

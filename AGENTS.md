@@ -16,7 +16,10 @@ Hostinger. Publica cada push a `main` en 5 minutos. También lleva a los servido
 subdominio (`duel.astroarcade.es`). Cómo se despliega, se añade un juego, se instala y qué falta por hacer:
 `tools/servidor/README.md`. Un cambio en `_headers` se repite en `tools/servidor/Caddyfile`.
 
-Lo que dice arriba de Cloudflare Pages es la copia de reserva, hasta que se quite.
+Los juegos del navegador también los sirve ese PC, no itch.io. Cada versión web nueva se publica con
+`tools/servidor/publicar-juego.ps1` (`tools/servidor/README.md`, «Juegos del navegador»), además de en itch.io.
+
+Lo que dice arriba de Cloudflare Pages es la copia de reserva, sin los juegos del navegador, hasta que se quite.
 
 ## Novedades: una entrada por cada versión publicada de un juego
 
