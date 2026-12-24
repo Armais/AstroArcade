@@ -39,12 +39,10 @@
 
   <p class="sala-aviso" id="aviso" hidden>La primera vez se descargan unos 165 MB: mejor con wifi. En el móvil, gíralo en horizontal. <button type="button">Entendido</button></p>
 
-  <!-- El juego lo sirve itch.io: la build web pesa unos 163 MB y GitHub no admite ficheros de más
-       de 100 MB. Este número es el del fichero HTML5 subido allí desde el panel web: si se
-       reemplaza el fichero («Replace file») sigue valiendo; si se sube uno nuevo y se borra el
-       viejo, hay que poner aquí el número del nuevo. -->
+  <!-- El juego está en este mismo servidor, fuera del repo: tools/servidor/juegos.txt dice qué versión y
+       una nueva se publica con tools/servidor/publicar-juego.ps1, sin tocar esta página. -->
   <iframe class="sala-juego" id="juego"
-          src="https://itch.io/embed-upload/20241143?color=121626"
+          src="../../juegos/cotton-vs-ants/"
           title="Cotton vs Ants"
           allow="autoplay; fullscreen *; gamepad; gyroscope; accelerometer; cross-origin-isolated; web-share; clipboard-write"></iframe>
 

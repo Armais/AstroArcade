@@ -39,12 +39,11 @@
 
   <p class="sala-aviso" id="aviso" hidden>Se descargan unos 9 MB. Se juega en vertical: en el móvil, sujétalo derecho. <button type="button">Entendido</button></p>
 
-  <!-- El juego lo sirve itch.io (https://alfonso652.itch.io/spin-brawl). Este número es el del fichero HTML5 subido allí
-       (canal html5 de butler): cada versión nueva que se suba a ese canal sale aquí sola. Si se sube
-       un fichero nuevo y se borra el viejo, hay que poner aquí el número nuevo (y en /en/spin-brawl/play/).
+  <!-- El juego está en este mismo servidor, fuera del repo: tools/servidor/juegos.txt dice qué versión y
+       una nueva se publica con tools/servidor/publicar-juego.ps1, sin tocar esta página.
        Es un juego en vertical: .sala-juego-vertical lo deja en proporción de móvil en el ordenador. -->
   <iframe class="sala-juego sala-juego-vertical" id="juego"
-          src="https://itch.io/embed-upload/20131972?color=121626"
+          src="../../juegos/spin-brawl/"
           title="Spin Brawl"
           allow="autoplay; fullscreen *; gamepad; gyroscope; accelerometer; cross-origin-isolated; web-share; clipboard-write"></iframe>
 

@@ -39,11 +39,10 @@
 
   <p class="sala-aviso" id="aviso" hidden>La primera vez se descargan unos 185 MB: mejor con wifi. En el móvil, gíralo en horizontal. <button type="button">Entendido</button></p>
 
-  <!-- El juego lo sirve itch.io: la build web pesa unos 185 MB y GitHub no admite ficheros de más
-       de 100 MB. Este número es el del fichero HTML5 subido allí: cada versión nueva que suba el
-       workflow Publicar (butler, canal html5) sale aquí sola, sin tocar esta página. -->
+  <!-- El juego está en este mismo servidor, fuera del repo: tools/servidor/juegos.txt dice qué versión y
+       una nueva se publica con tools/servidor/publicar-juego.ps1, sin tocar esta página. -->
   <iframe class="sala-juego" id="juego"
-          src="https://itch.io/embed-upload/19897464?color=121626"
+          src="../../juegos/orbit-rivals/"
           title="Orbit Rivals"
           allow="autoplay; fullscreen *; gamepad; gyroscope; accelerometer; cross-origin-isolated; web-share; clipboard-write"></iframe>
 
@@ -66,7 +65,7 @@
     var q = new URLSearchParams(location.search);
     var sala = (q.get("sala") || "").replace(/\D/g, "");
     if (sala.length === 6) {
-      juego.src += "&sala=" + sala + (q.get("comp") === "1" ? "&comp=1" : "");
+      juego.src += "?sala=" + sala + (q.get("comp") === "1" ? "&comp=1" : "");
       aviso.insertAdjacentText("afterbegin", "Código de la sala: " + sala + ". ");
     }
 
@@ -74,7 +73,7 @@
     // ese minijuego con la marca por batir. En Android, también Google Play, con el reto en el referrer
     var reto = q.get("reto") || "";
     if (/^[a-z0-9]{1,24}\.\d{1,6}\.\d{1,6}$/.test(reto)) {
-      juego.src += "&reto=" + reto;
+      juego.src += (sala.length === 6 ? "&" : "?") + "reto=" + reto;
       if (/Android/i.test(navigator.userAgent)) {
         var utm = "utm_source=juego&utm_medium=compartir&utm_campaign=reto";
         var play = document.createElement("a");

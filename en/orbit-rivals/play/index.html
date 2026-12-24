@@ -39,9 +39,9 @@
 
   <p class="sala-aviso" id="aviso" hidden>The first time it downloads about 185 MB: Wi-Fi is best. On phones, turn it to landscape. <button type="button">Got it</button></p>
 
-  <!-- El mismo fichero de itch.io que /orbit-rivals/jugar/: si cambia el número allí, hay que cambiarlo aquí -->
+  <!-- El mismo juego que /orbit-rivals/jugar/ -->
   <iframe class="sala-juego" id="juego"
-          src="https://itch.io/embed-upload/19897464?color=121626"
+          src="../../../juegos/orbit-rivals/"
           title="Orbit Rivals"
           allow="autoplay; fullscreen *; gamepad; gyroscope; accelerometer; cross-origin-isolated; web-share; clipboard-write"></iframe>
 
@@ -63,7 +63,7 @@
     var q = new URLSearchParams(location.search);
     var sala = (q.get("sala") || "").replace(/\D/g, "");
     if (sala.length === 6) {
-      juego.src += "&sala=" + sala + (q.get("comp") === "1" ? "&comp=1" : "");
+      juego.src += "?sala=" + sala + (q.get("comp") === "1" ? "&comp=1" : "");
       aviso.insertAdjacentText("afterbegin", "Room code: " + sala + ". ");
     }
 
@@ -71,7 +71,7 @@
     // ese minijuego con la marca por batir. En Android, también Google Play, con el reto en el referrer
     var reto = q.get("reto") || "";
     if (/^[a-z0-9]{1,24}\.\d{1,6}\.\d{1,6}$/.test(reto)) {
-      juego.src += "&reto=" + reto;
+      juego.src += (sala.length === 6 ? "&" : "?") + "reto=" + reto;
       if (/Android/i.test(navigator.userAgent)) {
         var utm = "utm_source=juego&utm_medium=compartir&utm_campaign=reto";
         var play = document.createElement("a");
