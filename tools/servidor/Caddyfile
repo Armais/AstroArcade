@@ -1,0 +1,77 @@
+# Web de Astro Arcade servida desde un PC con Windows, directamente a internet (puertos 80 y 443).
+# instalar.ps1 lo copia a C:\Program Files\Caddy: tras cambiarlo, volver a ejecutar instalar.ps1.
+{
+	# Para recargar sin cortar las partidas. La carpeta solo la abren administradores y la cuenta de Caddy
+	admin unix/C:/ProgramData/AstroArcade-caddy/admin.sock
+	persist_config off
+	log {
+		output file C:/web/logs/caddy.log {
+			roll_size 10MiB
+			roll_keep 3
+		}
+	}
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 10s
+			idle 2m
+		}
+	}
+}
+
+(web) {
+	root * C:/web/astroarcade
+	encode zstd gzip
+
+	# Lo que es del repo y no de la web (ademas, el clon no lo descarga)
+	@privado path /.git /.git/* /.gitignore /.gitattributes /tools /tools/* /AGENTS.md /CLAUDE.md /.htaccess /_headers
+	error @privado 404
+
+	# Mismas caches que _headers del repo: si cambia alli, se cambia aqui
+	@estaticos path /css/* /js/* /fonts/* /img/* /video/* /audio/*
+	@resto not path /css/* /js/* /fonts/* /img/* /video/* /audio/*
+	header @resto Cache-Control "public, max-age=0, must-revalidate"
+	header @estaticos Cache-Control "public, max-age=604800"
+
+	file_server
+
+	handle_errors {
+		header Cache-Control "no-store"
+		rewrite * /404.html
+		file_server
+	}
+}
+
+(juego) {
+	{args[0]}.astroarcade.es {
+		reverse_proxy 127.0.0.1:{args[1]} {
+			# La IP del jugador va en X-Forwarded-For, que pone Caddy. Esta la podria inventar cualquiera
+			header_up -CF-Connecting-IP
+			# Al recargar Caddy, las partidas en curso siguen
+			stream_close_delay 12h
+		}
+	}
+}
+
+# Caddy pide y renueva solo los certificados, y pasa de http a https
+astroarcade.es {
+	import web
+}
+
+www.astroarcade.es {
+	redir https://astroarcade.es{uri} permanent
+}
+
+# Los servidores de los juegos, que corren en este PC y solo escuchan en el: subdominio y puerto
+import juego duel 7744
+
+# La misma web sin certificado, solo desde este PC, para comprobarla
+http://:8080 {
+	bind 127.0.0.1
+	import web
+}
+
+# Entrar por la IP: sirve para saber si el router deja pasar el puerto 80
+http:// {
+	respond "Astro Arcade: el puerto 80 llega a este PC."
+}

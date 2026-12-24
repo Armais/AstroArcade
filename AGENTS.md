@@ -9,6 +9,15 @@ del despliegue lo que es del repo y no de la web. El dominio sigue registrado en
 DNS en Cloudflare. La redirección de www a astroarcade.es es una regla de la zona en Cloudflare
 (Rules → Redirect Rules), no está en el repo.
 
+## El servidor: la web y los juegos en un PC
+
+Desde el 24-12-2026 astroarcade.es lo sirve un PC con Windows: Caddy, sin Cloudflare, con los DNS en
+Hostinger. Publica cada push a `main` en 5 minutos. También lleva a los servidores de los juegos, uno por
+subdominio (`duel.astroarcade.es`). Cómo se despliega, se añade un juego, se instala y qué falta por hacer:
+`tools/servidor/README.md`. Un cambio en `_headers` se repite en `tools/servidor/Caddyfile`.
+
+Lo que dice arriba de Cloudflare Pages es la copia de reserva, hasta que se quite.
+
 ## Novedades: una entrada por cada versión publicada de un juego
 
 Cada versión que sale a los jugadores (Google Play, itch.io o la web) lleva su entrada, igual que sus
