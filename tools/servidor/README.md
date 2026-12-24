@@ -65,6 +65,14 @@ saber del servidor de un juego:
   podría inventar cualquiera.
 - El subdominio va dentro del juego publicado: cambiarlo después deja sin conexión a las versiones viejas.
 
+## Verla desde casa
+
+El router no deja abrir `https://astroarcade.es` desde la propia red. En cualquier aparato de casa se entra
+con la IP local del PC: `http://<IP local>`, que sale con `ipconfig`. Es la misma web, sin candado, y con
+`http://` delante. En el propio PC también vale <http://localhost:8080>.
+
+Por la IP solo sale la web, no los juegos.
+
 ## Qué hay instalado
 
 | Pieza | Dónde |
@@ -180,8 +188,8 @@ Get-Content C:\web\logs\caddy.log -Tail 20
 - **La local va y el dominio no:** comparar `nslookup astroarcade.es 8.8.8.8` con
   `curl.exe -4 https://checkip.amazonaws.com`. Si no coinciden, es la IP: mirar `dns.log`. Si coinciden,
   es el router: los puertos o la IP reservada.
-- **Va desde fuera y no desde casa:** el router no deja entrar por la IP pública desde dentro. Desde
-  casa, usar `http://localhost:8080` o los datos del móvil.
+- **Va desde fuera y no desde casa:** es lo normal, el router no deja entrar por la IP pública desde dentro.
+  Mirar «Verla desde casa».
 - **La web va y un juego no:** `curl.exe http://127.0.0.1:<puerto>` en el PC. Si no contesta, es el servidor
   de ese juego.
 - **Aviso de certificado:** Caddy no ha podido pedirlo. Tienen que llegar los puertos 80 y 443; el motivo

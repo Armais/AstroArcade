@@ -71,7 +71,10 @@ http://:8080 {
 	import web
 }
 
-# Entrar por la IP: sirve para saber si el router deja pasar el puerto 80
+# Entrar por la IP. Desde la red de casa, la web: el router no deja abrir astroarcade.es desde dentro.
+# Desde fuera, solo este texto: sirve para saber si el router deja pasar el puerto 80
 http:// {
-	respond "Astro Arcade: el puerto 80 llega a este PC."
+	@fuera not remote_ip private_ranges
+	respond @fuera "Astro Arcade: el puerto 80 llega a este PC."
+	import web
 }
