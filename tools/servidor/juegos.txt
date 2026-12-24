@@ -1,3 +1,7 @@
 # La versión de cada juego que se juega en astroarcade.es: juego, versión y SHA-256 de su zip.
 # El zip está en https://github.com/Armais/AstroArcade/releases/tag/<juego>-<versión>
 # Lo escribe publicar-juego.ps1. Para volver a una versión anterior, git revert de su commit.
+spin-brawl 0.24.0 72ea967c17f55c965cec01d7020cd9696c3c37923f116976e6d222485b90aca0
+pinball-master 1.0 9410814421f6fb4c0ed53c12307c5a6c049bd3724fde603bbe15c8e373412161
+orbit-rivals 1.7.0 278c4b2dc29fc3af0a815a2f8c9f52408ffd73882d0e2566c9e951855a60b8a1
+cotton-vs-ants 4.0.7 e03dfb5a6b86b85006a3a736e38b422d90b2598aadc5fa6148341979c56dd303
