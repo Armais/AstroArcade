@@ -39,6 +39,39 @@ $propio = @'
     indexedDB.open = function (n, v) { return abre.call(indexedDB, juego + n, v); };
   } catch (e) {}
 
+  /* Al salir del navegador o cambiar de pestana, el juego se para solo (no hay fotogramas) pero la musica
+     seguia: se para tambien, y al volver sigue donde estaba. SDL llama a resume() por su cuenta mientras
+     carga: con la pagina oculta se deja para la vuelta */
+  var sonidos = [];
+  ["AudioContext", "webkitAudioContext"].forEach(function (nombre) {
+    var Original = window[nombre];
+    if (!Original) return;
+    window[nombre] = class extends Original {
+      constructor(o) {
+        super(o);
+        sonidos.push(this);
+        this.addEventListener("statechange", ajusta);
+      }
+      resume() {
+        if (!document.hidden) return super.resume();
+        this.alVolver = true;
+        return Promise.resolve();
+      }
+    };
+  });
+  function ajusta() {
+    sonidos.forEach(function (s) {
+      if (document.hidden && s.state === "running") {
+        s.alVolver = true;
+        s.suspend().catch(function () {});
+      } else if (!document.hidden && (s.alVolver || s.state === "interrupted")) {
+        s.alVolver = false;
+        s.resume().catch(function () {});
+      }
+    });
+  }
+  document.addEventListener("visibilitychange", ajusta);
+
   /* Chrome no guarda en su cache ficheros tan grandes y los bajaria en cada visita: se guarda aqui */
   var pide = window.fetch, prefijo = "juego-" + juego + "-";
   window.fetch = async function (u, o) {
