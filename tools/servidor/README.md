@@ -37,6 +37,7 @@ El repo es público: no escribir aquí la IP de casa, contraseñas ni tokens.
 | Si cambia… | Hay que… |
 |---|---|
 | `Caddyfile`, `actualizar.ps1`, `juegos.ps1` o `dns.ps1` | Ejecutar otra vez `instalar.ps1`: valida el `Caddyfile` y recarga Caddy sin cortes. Solo lo reinicia si cambia la versión de Caddy |
+| El fichero o la rotación de `log`, en `Caddyfile` | Además, `Restart-Service caddy` como administrador: al recargar sigue con la rotación de antes |
 | `_headers` (solo lo lee Pages) | Hacer el mismo cambio en `Caddyfile` y ejecutar `instalar.ps1` |
 | Un fichero nuevo del repo que no deba publicarse | Añadirlo a `@privado` en `Caddyfile` y a la lista `sparse-checkout` de `instalar.ps1`; después, `git -C C:\web\astroarcade sparse-checkout add '!/ruta'` |
 
@@ -116,7 +117,7 @@ Por la IP sale la web con los juegos del navegador, pero no los servidores de lo
 | Mantener la IP en Hostinger | Tarea `AstroArcade - actualizar IP`, cada 5 minutos: `C:\Program Files\AstroArcade\dns.ps1` |
 | Token de Hostinger | `C:\ProgramData\AstroArcade\hostinger.token`, que solo lee un administrador y la tarea |
 | Cortafuegos | Dos reglas `AstroArcade web`, solo para Caddy |
-| Registros | `C:\web\logs`: `caddy.log`, `actualizar.log`, `dns.log`, `instalar.log`. No se guardan las visitas |
+| Registros | `C:\web\logs`: `caddy.log` (uno por día, 14 días, con las IP recortadas: lo promete la privacidad de los juegos), `actualizar.log`, `dns.log`, `instalar.log`. No se guardan las visitas |
 
 Todo arranca con Windows, sin iniciar sesión.
 

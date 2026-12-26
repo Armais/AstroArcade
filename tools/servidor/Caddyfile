@@ -4,10 +4,22 @@
 	# Para recargar sin cortar las partidas. La carpeta solo la abren administradores y la cuenta de Caddy
 	admin unix/C:/ProgramData/AstroArcade-caddy/admin.sock
 	persist_config off
+	# La politica de privacidad de los juegos promete que el registro se borra a los 14 dias y que la IP sale sin su
+	# ultima parte. No se apuntan las visitas, pero un error lleva la IP de quien lo sufre
 	log {
 		output file C:/web/logs/caddy.log {
 			roll_size 10MiB
-			roll_keep 3
+			roll_at 00:00
+			roll_keep 14
+			roll_keep_for 13d
+		}
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip ip_mask 24 48
+				request>client_ip ip_mask 24 48
+				request>headers>X-Forwarded-For ip_mask 24 48
+			}
 		}
 	}
 	servers {
