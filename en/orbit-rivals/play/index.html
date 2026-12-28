@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preload" href="../../../fonts/exo2.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../css/site.css?v=20261128c">
+  <link rel="stylesheet" href="../../../css/site.css?v=20261228">
 </head>
 <body class="sala">
   <header class="sala-barra">
@@ -82,6 +82,19 @@
         aviso.insertBefore(play, aviso.firstChild);
       }
       aviso.insertAdjacentText("afterbegin", "Challenge: " + reto.split(".")[2] + " points to beat. ");
+    }
+
+    // En iPhone y iPad (que se presenta como un Mac con pantalla táctil), también la app. El aviso va en
+    // columnas: todo el texto y el enlace, en un solo span
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
+      var cerrar = aviso.querySelector("button");
+      var texto = document.createElement("span");
+      while (aviso.firstChild !== cerrar) texto.appendChild(aviso.firstChild);
+      var tienda = document.createElement("a");
+      tienda.href = "https://apps.apple.com/app/orbit-rivals/id6844472247";
+      tienda.textContent = "App Store";
+      texto.append("On iPhone and iPad you can also get the app on the ", tienda, ".");
+      aviso.insertBefore(texto, cerrar);
     }
   </script>
 </body>

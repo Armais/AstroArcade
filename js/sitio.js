@@ -4,8 +4,11 @@
   "use strict";
   var ingles = document.documentElement.lang === "en";
 
-  // En Android, lo primero es instalarlo desde Google Play; en iPhone y en el PC, jugar en el navegador
-  if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");
+  // En Android, lo primero es instalarlo desde Google Play; en iPhone y iPad (que se presenta como un Mac con
+  // pantalla táctil), desde el App Store si está; en el PC, jugar en el navegador
+  var ua = navigator.userAgent;
+  if (/Android/i.test(ua)) document.documentElement.classList.add("android");
+  else if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add("ios");
 
   // Menu del movil: se abre y se cierra sin JavaScript (es un popover), pero al elegir una seccion de
   // esta misma pagina (#juegos...) se quedaria abierto encima: se cierra al pulsar cualquier enlace

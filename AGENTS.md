@@ -28,7 +28,7 @@ notas en Google Play e itch.io. Lo piden también el `AGENTS.md` o `CLAUDE.md` r
 
 1. Un JSON en `tools/novedades/entradas/<juego>-<versión>.json`, en español e inglés. El formato está
    en la cabecera de `tools/novedades/generar.py`. `juego` es una clave de `JUEGOS` en ese script: un
-   juego nuevo se añade allí primero (nombre, páginas, Google Play y prueba cerrada).
+   juego nuevo se añade allí primero (nombre, páginas, Google Play, App Store y prueba cerrada).
 2. Los cambios cuentan lo que nota el jugador desde la entrada anterior de ese juego, sacado de los
    commits de `main` del juego, sin jerga interna (`NET_VERSION`, dethash, migraciones, pruebas…). Si
    salen varias versiones sin entrada, va una sola con la última que lo recoge todo. Una build que no

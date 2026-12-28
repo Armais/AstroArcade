@@ -631,7 +631,11 @@ h3 { font-weight: 700; }
 .insignia-play { display: inline-flex; align-items: center; }
 .insignia-play img { display: block; width: auto; height: 2.9rem; }
 html[lang="en"] .insignia-play img { height: 4.2rem; margin: -0.65rem -0.7rem; }
-.android .botones .insignia-play { order: -1; }
+/* La del App Store, el SVG de Apple sin retocar. En iPhone y iPad va la primera */
+.insignia-appstore { display: inline-flex; align-items: center; }
+.insignia-appstore img { display: block; width: auto; height: 2.5rem; }   /* 40 px, el minimo de Apple */
+html[lang="en"] .insignia-appstore img { height: 2.9rem; }
+.android .botones .insignia-play, .ios .botones .insignia-appstore { order: -1; }
 
 .boton {
   display: inline-block;

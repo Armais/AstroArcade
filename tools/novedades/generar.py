@@ -51,6 +51,8 @@ JUEGOS = {
         "es": {"pagina": "orbit-rivals/", "jugar": "orbit-rivals/jugar/"},
         "en": {"pagina": "en/orbit-rivals/", "jugar": "en/orbit-rivals/play/"},
         "google_play": "https://play.google.com/store/apps/details?id=com.astroarcade.orbitrivals",
+        "app_store": {"es": "https://apps.apple.com/es/app/orbit-rivals/id6844472247",
+                      "en": "https://apps.apple.com/app/orbit-rivals/id6844472247"},
         "prueba": None,
     },
     "cotton-vs-ants": {
@@ -97,6 +99,8 @@ TXT = {
         "detalles": "Capturas y detalles",
         "play_alt": "Disponible en Google Play", "play_img": "img/google-play-es.png", "play_campana": "novedades_es",
         "marca_play": " Google Play y el logotipo de Google Play son marcas de Google LLC.",
+        "appstore_alt": "Consíguelo en el App Store", "appstore_img": "img/app-store-es.svg",
+        "marca_appstore": " App Store y el logotipo de Apple son marcas de Apple Inc.",
         "prueba_titulo": "Pruébalo en Android antes que nadie",
         "prueba_intro": "{juego} está en prueba cerrada en Google Play y puede apuntarse cualquiera:",
         "prueba_pasos": [
@@ -129,6 +133,8 @@ TXT = {
         "detalles": "Screenshots and details",
         "play_alt": "Get it on Google Play", "play_img": "img/google-play-en.png", "play_campana": "novedades_en",
         "marca_play": " Google Play and the Google Play logo are trademarks of Google LLC.",
+        "appstore_alt": "Download on the App Store", "appstore_img": "img/app-store-en.svg",
+        "marca_appstore": " App Store and the Apple logo are trademarks of Apple Inc.",
         "prueba_titulo": "Try it on Android before anyone else",
         "prueba_intro": "{juego} is in closed testing on Google Play, and anyone can join:",
         "prueba_pasos": [
@@ -262,7 +268,7 @@ def tarjeta(e, idioma, desde, nivel):
 
 
 def pagina(idioma, ruta, titulo, descripcion, og_titulo, og_imagen, og_tipo, ruta_otra, cuerpo, versiones,
-           actual_lista=False, ld=None, marca_play=False):
+           actual_lista=False, ld=None, marcas=""):
     t, o = TXT[idioma], TXT[TXT[idioma]["otro_lang"]]
     css, js, ano = versiones
     r = lambda hasta: rel(ruta, hasta)
@@ -331,7 +337,7 @@ def pagina(idioma, ruta, titulo, descripcion, og_titulo, og_imagen, og_tipo, rut
 {redes}
       <li><a href="{r(ruta_otra)}" hreflang="{o['lang']}" lang="{o['lang']}">{t['otro_idioma_nombre']}</a></li>
     </ul>
-    <p>© {ano} Astro Arcade{'.' + t['marca_play'] if marca_play else ''}</p>
+    <p>© {ano} Astro Arcade{'.' + marcas if marcas else ''}</p>
   </footer>
 </body>
 </html>
@@ -384,6 +390,10 @@ def pagina_entrada(e, idioma, versiones):
                   f"&amp;utm_campaign={t['play_campana']}")
         play = (f'\n        <a class="insignia-play" href="{enlace}"><img src="{r(t["play_img"])}" '
                 f'alt="{t["play_alt"]}" width="646" height="250" loading="lazy"></a>')
+    appstore = ""
+    if juego.get("app_store"):
+        appstore = (f'\n        <a class="insignia-appstore" href="{juego["app_store"][idioma]}">'
+                    f'<img src="{r(t["appstore_img"])}" alt="{t["appstore_alt"]}" width="120" height="40" loading="lazy"></a>')
 
     cuerpo = f"""    <article class="seccion seccion-pegada novedad-pagina" aria-labelledby="titulo-entrada">
       <p class="novedad-volver"><a href="{r(t['lista'])}">{t['volver']}</a></p>
@@ -399,7 +409,7 @@ def pagina_entrada(e, idioma, versiones):
       </ul>
 {prueba}
       <div class="botones">
-        <a class="boton" href="{r(juego[idioma]['jugar'])}">{t['jugar_gratis']}</a>{play}
+        <a class="boton" href="{r(juego[idioma]['jugar'])}">{t['jugar_gratis']}</a>{play}{appstore}
         <a class="boton boton-secundario" href="{r(juego[idioma]['pagina'])}">{t['detalles']}</a>
       </div>
     </article>"""
@@ -420,7 +430,8 @@ def pagina_entrada(e, idioma, versiones):
     return pagina(idioma, ruta, f"{nombre}: {titulo} | Astro Arcade",
                   t["desc_entrada"].format(juego=juego["nombre"], version=e["version"], titulo=titulo),
                   f"{nombre}: {titulo}", f"img/juegos/{e['juego']}.jpg", "article",
-                  url_entrada(e, t["otro_lang"]), cuerpo, versiones, ld=ld, marca_play=bool(play))
+                  url_entrada(e, t["otro_lang"]), cuerpo, versiones, ld=ld,
+                  marcas=(t["marca_play"] if play else "") + (t["marca_appstore"] if appstore else ""))
 
 
 def bloque_portada(entradas, idioma):
