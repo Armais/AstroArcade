@@ -1,0 +1,27 @@
+{
+  "juego": "orbit-rivals",
+  "version": "1.8.0",
+  "fecha": "2026-12-28",
+  "es": {
+    "titulo": "El tablero en todos los turnos, volver a lo que dijo Iris y el acelerón de VIGÍA",
+    "cambios": [
+      "**El tablero, también en el turno de los demás:** pulsa **Tablero** mientras juega otro para moverlo y mirarlo con calma. Se cierra solo cuando te toca.",
+      "**Anterior:** si se te pasa lo que dice Iris, vuelve atrás y léelo otra vez, en los tutoriales y en las escenas de la historia.",
+      "**VIGÍA**: con doble toque y mantener das un acelerón. No se puede frenar, así que elige bien el momento.",
+      "**ANILLOS DE SATURNO** va algo más lento y dura 45 segundos.",
+      "**Entrenar** tiene una lista nueva, con fotos de los minijuegos, y se desliza mejor.",
+      "En **PALANCA**, tu nombre ya no queda tapado por la vagoneta."
+    ]
+  },
+  "en": {
+    "titulo": "The board on every turn, going back to what Iris said and a dash in SENTRY",
+    "cambios": [
+      "**The board, on other players' turns too:** press **Board** while someone else plays to move around it and take a good look. It closes by itself when it's your turn.",
+      "**Previous:** if you miss what Iris says, go back and read it again, in the tutorials and in the story scenes.",
+      "**SENTRY**: double-tap and hold to dash. You can't brake, so pick your moment.",
+      "**RINGS OF SATURN** is a bit slower and lasts 45 seconds.",
+      "**Training** has a new list, with pictures of the minigames, and it's easier to scroll.",
+      "In **HANDCAR**, your name is no longer hidden behind the cart."
+    ]
+  }
+}
