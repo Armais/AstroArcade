@@ -1,0 +1,25 @@
+{
+  "juego": "dont-wake-the-deep",
+  "version": "0.1.0",
+  "fecha": "2026-12-31",
+  "es": {
+    "titulo": "Nuestro juego de submarinos ya se puede jugar",
+    "cambios": [
+      "**Juego nuevo:** llevas un submarino de guerra y bajas a reconocer la fosa de las Marianas. Es gratis y se juega en el navegador del ordenador.",
+      "**La primera misión** cuenta la historia y dura unos 15 minutos, con un kraken durante la bajada.",
+      "**Al acabarla se abre el océano entero:** 17 mares con sus misiones, sus animales y su música.",
+      "Se juega con teclado y ratón o con mando, y está en español, inglés y chino.",
+      "Lo hicimos para la jam Tripothon S1.5."
+    ]
+  },
+  "en": {
+    "titulo": "Our submarine game is ready to play",
+    "cambios": [
+      "**New game:** you command a war submarine and dive to survey the Mariana Trench. It's free and plays in your browser, on a computer.",
+      "**The first mission** tells the story and takes about 15 minutes, with a kraken on the way down.",
+      "**Once you finish it the whole ocean opens up:** 17 seas with their own missions, animals and music.",
+      "It plays with keyboard and mouse or with a controller, in English, Spanish and Chinese.",
+      "We made it for the Tripothon S1.5 jam."
+    ]
+  }
+}

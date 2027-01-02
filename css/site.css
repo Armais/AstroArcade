@@ -837,7 +837,7 @@ html[lang="en"] .insignia-appstore img { height: 2.9rem; }
   margin: 0 0 1.25rem;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.25rem;
 }
 .mas-juego a {
